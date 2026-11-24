@@ -2,6 +2,13 @@
 
 Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 
+## 2026-11-24 (4. oturum)
+- Hazne (şeffaf kap + mavi huni) yapıştırılarak sabitlendi.
+- `src/kapak.py` eklendi: servo kontrolü ayrı modüle alındı; açılar `servo_ayar.json`'dan okunuyor.
+- `src/servo_ayar.py` eklendi: kapak açılarını Pi'de kod düzenlemeden ayarlama (sayı/k/a/t/d/s/q komutları) ve süreli aç-kapa ile mama akış testi.
+- `main.py` artık `kapak.py`'yi kullanıyor. Simülasyonda test edildi; donanımda henüz denenmedi.
+- Sıradaki: plakayı yapıp servo koluna yapıştırmak, `servo_ayar.py` ile açıları ayarlamak, sızıntı/akış testi. Lehim ertelendi.
+
 ## 2026-11-24 (3. oturum)
 - Hazne seçildi: şeffaf ölçü kabı (~500 ml) + mavi protein hunisi; huninin ucu raftaki delikten aşağı iniyor.
 - Huni ucuna beyaz bir boru parçası geçirilerek ağız kapak plakasına yaklaştırıldı.

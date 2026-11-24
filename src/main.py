@@ -16,37 +16,10 @@ import sys
 import time
 from time import sleep
 
-from gpiozero import AngularServo
-
+from kapak import Kapak
 from tarti import Tarti, TartiHatasi
 
-SERVO_PIN = 18
-KAPALI = 90
-ACIK = 0
 GUNLUK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "besleme_gunlugu.csv")
-
-
-class Kapak:
-    def __init__(self, pin=SERVO_PIN):
-        self.servo = AngularServo(
-            pin,
-            min_angle=0,
-            max_angle=180,
-            min_pulse_width=0.0005,
-            max_pulse_width=0.0025,
-            initial_angle=None,
-        )
-
-    def _git(self, aci, bekle=0.6):
-        self.servo.angle = aci
-        sleep(bekle)
-        self.servo.detach()  # titremeyi önler
-
-    def ac(self):
-        self._git(ACIK)
-
-    def kapat(self):
-        self._git(KAPALI)
 
 
 def gunluge_yaz(baslangic, bitis, hedef, sonuc):

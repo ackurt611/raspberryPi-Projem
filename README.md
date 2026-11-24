@@ -36,8 +36,8 @@ Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [d
 - [x] Pi ↔ HX711 haberleşmesi
 - [ ] Load cell E+ (kırmızı) kablosunun yeniden lehimlenmesi
 - [x] Tartı montajı (perçin ayaklar sabitlenecek)
-- [ ] Servo ve kapak montajı (servo takıldı; plaka plastikle güçlendirilecek)
-- [ ] Hazne ve boru (hazne + uzatma borusu hazır; sabitlenecek)
+- [ ] Servo ve kapak montajı (servo takıldı; plaka yapılacak, açılar `servo_ayar.py` ile ayarlanacak)
+- [x] Hazne ve boru (hazne yapıştırıldı)
 - [ ] Pi + HX711'in arka panele montajı
 - [x] Kalibrasyon ve ana kod yazıldı (`tarti.py`, `kalibrasyon.py`, `main.py`; simülasyonda test edildi)
 - [ ] Kalibrasyonun ve beslemenin gerçek donanımda denenmesi

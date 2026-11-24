@@ -7,3 +7,4 @@ venv/
 # Pi'ye özgü, çalışırken oluşan dosyalar
 src/kalibrasyon.json
 src/besleme_gunlugu.csv
+src/servo_ayar.json
