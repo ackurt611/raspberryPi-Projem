@@ -1,0 +1,19 @@
+# İlerleme Günlüğü
+
+Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
+
+## 2026-11-24
+- Proje GitHub'a taşındı; notlar README ve docs/ altına aktarıldı.
+
+## 2026-11-18 ve öncesi (claude.ai proje sohbetlerinden)
+- Servo (EMAX ES08MA II) test edildi: KAPALI = 90°, AÇIK = 0°. `detach()` ile titreme giderildi.
+- gpiozero + lgpio sudo gerekmeden kuruldu.
+- HX711 ile Pi arasında haberleşme çalışıyor (lgpio bit-bang, `hx711_test.py`); boşta gürültü ~±20 birim.
+- Load cell'den sinyal gelmemesinin sebebi bulundu: kırmızı (E+) kablonun lehimi kopuk.
+- Akrilik tartı monte edildi; perçin ayaklar henüz sabitlenmedi.
+- Mekanik yerleşim kararlaştırıldı (hazne, boru, kapak plakası, tartı konumu) — bkz. proje-notlari.md.
+
+## Sıradaki adımlar
+1. Kırmızı E+ kablosunu yeniden lehimle, `hx711_test.py` ile ağırlık değişimini doğrula.
+2. Servoyu rafın altına sabitle, kapak plakasını takıp aç/kapa dene.
+3. Hazne + boruyu yerleştir, mama akışını test et.
