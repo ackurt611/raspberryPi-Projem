@@ -10,7 +10,8 @@
 ## Mekanik yerleşim
 - **Üst raf:** deliğin üstünde hazne: şeffaf ölçü kabı (~500 ml) + mavi protein hunisi.
   Huninin dişli ucu delikten aşağı iniyor, ucuna beyaz boru parçası geçirilerek uzatıldı.
-  Sabitleme: huni kulağındaki delikten rafa vida/kablo bağı, kabın üstü arka panele kayışla.
+  Sabitleme (vida yok): huni tabanı rafa çift taraflı montaj bandı/sıcak silikonla,
+  kap arka panele yapışkanlı cırt bantla.
 - **Servo:** "CE" yazan düz yüzüyle rafın altına yapışacak, kolu aşağı bakacak.
 - **Kapak plakası:** (karton denendi, esniyor → sert plastik/cetvel olacak), servo koluna bağlı, yatay döner.
   Milden 7–8 cm uzaklıkta, genişliği boru çapı + 2 cm.
