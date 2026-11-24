@@ -6,6 +6,7 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Proje GitHub'a taşındı; notlar README ve docs/ altına aktarıldı.
 - Plan değişti: E+ lehimi sonraya bırakıldı, önce servo montajı yapılacak (yüzey zımparalanıp çift taraflı montaj bandıyla).
 - Montaj sonrası plaka hizası için `src/servo_ayar.py` eklendi (açı gir → servo gider).
+- Mevcut plaka: tek kat oluklu karton şerit, kola takılı (foto: `fotograflar/2026-11-24-servo-karton-plaka.jpg`). Uzun ve dar, kola yakın yerde kırılma izi var. Plan: ~10 cm plastik cetvel kol + ucunda ~6×6 cm kapak parçası.
 
 ## 2026-11-18 ve öncesi (claude.ai proje sohbetlerinden)
 - Servo (EMAX ES08MA II) test edildi: KAPALI = 90°, AÇIK = 0°. `detach()` ile titreme giderildi.
