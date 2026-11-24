@@ -8,10 +8,11 @@
 - **Gövde:** beyaz sunta; arka panel, delikli üst raf, taban
 
 ## Mekanik yerleşim
-- **Üst raf:** deliğin üstünde hazne. Aday: ters çevrilmiş geniş ağızlı plastik kavanoz,
-  kapağında 3,5–4 cm delik. Alternatif: pet şişe ya da tahıl dispenseri.
+- **Üst raf:** deliğin üstünde hazne: şeffaf ölçü kabı (~500 ml) + mavi protein hunisi.
+  Huninin dişli ucu delikten aşağı iniyor, ucuna beyaz boru parçası geçirilerek uzatıldı.
+  Sabitleme: huni kulağındaki delikten rafa vida/kablo bağı, kabın üstü arka panele kayışla.
 - **Servo:** "CE" yazan düz yüzüyle rafın altına yapışacak, kolu aşağı bakacak.
-- **Kapak plakası:** koli bandıyla kaplı karton, servo koluna bağlı, yatay döner.
+- **Kapak plakası:** (karton denendi, esniyor → sert plastik/cetvel olacak), servo koluna bağlı, yatay döner.
   Milden 7–8 cm uzaklıkta, genişliği boru çapı + 2 cm.
 - **Boru:** delikten aşağı (aday: kağıt havlu rulosu ~4 cm ya da Ø40 PVC).
   Borunun ucu plakanın 2–3 mm üstünde.

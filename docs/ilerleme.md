@@ -2,6 +2,12 @@
 
 Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 
+## 2026-11-24 (3. oturum)
+- Hazne seçildi: şeffaf ölçü kabı (~500 ml) + mavi protein hunisi; huninin ucu raftaki delikten aşağı iniyor.
+- Huni ucuna beyaz bir boru parçası geçirilerek ağız kapak plakasına yaklaştırıldı.
+- Servo rafın altına (beyaz takozla) monte edildi; karton kapak plakası denendi → çok dar ve esnek, plastik plakayla değiştirilecek.
+- Sıradaki: hazneyi sabitlemek (huni kulağındaki delikten vida/kablo bağı, kabı arka panele bağlamak), kolu plastikle güçlendirmek.
+
 ## 2026-11-24 (2. oturum)
 - `src/tarti.py` eklendi: HX711 okuma modülü (zaman aşımı, uç değer eleme, işaret düzeltme, kalibrasyon dosyası).
 - `src/kalibrasyon.py` eklendi: boş kap + 1 kg paketle ölçek katsayısı, `kalibrasyon.json`'a kayıt.
