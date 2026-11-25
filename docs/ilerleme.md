@@ -2,6 +2,10 @@
 
 Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 
+## 2026-11-25
+- Servo kolu ölçüldü: 13 cm, fazla uzun. Mil merkezi → plaka merkezi 5 cm'ye kısaltılmasına karar verildi (önceki 7–8 cm hedefi de güncellendi).
+- Servo, mil merkezi deliğin merkezinden 5 cm uzakta olacak şekilde deliğe yaklaştırılacak.
+
 ## 2026-11-24
 - Proje GitHub'a taşındı; notlar README ve docs/ altına aktarıldı.
 
@@ -15,5 +19,5 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 
 ## Sıradaki adımlar
 1. Kırmızı E+ kablosunu yeniden lehimle, `hx711_test.py` ile ağırlık değişimini doğrula.
-2. Servoyu rafın altına sabitle, kapak plakasını takıp aç/kapa dene.
+2. Kolu 5 cm'ye kısalt, servoyu deliğin merkezinden 5 cm uzağa bantla geçici sabitle, `servo_test.py` ile aç/kapa dene; sorun yoksa kalıcı yapıştır.
 3. Hazne + boruyu yerleştir, mama akışını test et.

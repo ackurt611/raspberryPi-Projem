@@ -11,8 +11,9 @@
 
 ## Mekanik yerleşim
 - Üst raf: deliğin üstünde hazne (aday: geniş ağızlı plastik kavanoz ters, kapağına 3,5–4 cm delik; alternatif pet şişe / tahıl dispenseri)
-- Servo CE yazan düz yüzüyle rafın altına yapışacak, kol aşağı bakıyor
-- Kapak plakası (koli bandıyla kaplı karton) servo koluna bağlı, yatay döner; milden 7–8 cm, boru çapı + 2 cm genişlik
+- Servo CE yazan düz yüzüyle rafın altına yapışacak, kol aşağı bakıyor. Mil merkezi deliğin merkezinden 5 cm uzakta; servonun milli ucu deliğe bakıyor
+- Kapak plakası (koli bandıyla kaplı karton) servo koluna bağlı, yatay döner; mil merkezinden plaka merkezine 5 cm (kabul aralığı 4,5–6 cm), boru çapı + 2 cm genişlik. Plaka kolun üstüne yapıştırılır
+- Kol uzunluğu gerekçesi: kısa kol daha az esner (esneme ∝ L³) ve servodan daha az tork ister. Alt sınır: 90° dönüşte plakanın boruyu tamamen açması için (boru yarıçapı + plaka yarı genişliği) / 1,41 ≈ 3,5 cm (Ø4 boru, 6 cm plaka), montaj payıyla 4,5 cm
 - Delikten aşağı boru (aday: kağıt havlu rulosu ~4 cm veya Ø40 PVC); borunun ucu plakanın 2–3 mm üstünde
 - Taban: deliğin tam altında akrilik tartı + mama kabı (sığ, çelik önerildi); tartı en son, boru konumuna göre sabitlenecek
 - Arka panelin arkası: Raspberry Pi + HX711

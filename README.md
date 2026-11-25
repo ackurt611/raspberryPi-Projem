@@ -36,7 +36,7 @@ Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [d
 - [x] Pi ↔ HX711 haberleşmesi
 - [ ] Load cell E+ (kırmızı) kablosunun yeniden lehimlenmesi
 - [x] Tartı montajı (perçin ayaklar sabitlenecek)
-- [ ] Servo ve kapak montajı
+- [ ] Servo ve kapak montajı (kol 13 cm → 5 cm kısaltılacak)
 - [ ] Hazne ve boru
 - [ ] Pi + HX711'in arka panele montajı
 - [ ] Kalibrasyon (1 kg paket) ve ana kod

@@ -11,8 +11,10 @@
 - **Üst raf:** deliğin üstünde hazne. Aday: ters çevrilmiş geniş ağızlı plastik kavanoz,
   kapağında 3,5–4 cm delik. Alternatif: pet şişe ya da tahıl dispenseri.
 - **Servo:** "CE" yazan düz yüzüyle rafın altına yapışacak, kolu aşağı bakacak.
+  Mil merkezi deliğin merkezinden 5 cm uzakta, servonun milli ucu deliğe bakıyor.
 - **Kapak plakası:** koli bandıyla kaplı karton, servo koluna bağlı, yatay döner.
-  Milden 7–8 cm uzaklıkta, genişliği boru çapı + 2 cm.
+  Mil merkezinden plaka merkezine 5 cm (kabul aralığı 4,5–6 cm), genişliği boru çapı + 2 cm.
+  Plaka kolun üstüne yapıştırılır.
 - **Boru:** delikten aşağı (aday: kağıt havlu rulosu ~4 cm ya da Ø40 PVC).
   Borunun ucu plakanın 2–3 mm üstünde.
 - **Taban:** deliğin tam altında akrilik tartı + mama kabı (sığ, çelik önerildi).
