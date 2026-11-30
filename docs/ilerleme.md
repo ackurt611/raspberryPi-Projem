@@ -2,6 +2,11 @@
 
 Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 
+## 2026-11-30
+- Load cell'in kırmızı (E+) kablosu yeniden lehimlendi.
+- `src/tarti_test.py` eklendi: dara alır, tartıdaki ağırlık değişimini ve 1 kg ile ölçek katsayısını gösterir.
+- Sırada: Pi'de tarti_test.py'yi çalıştırıp ağırlık okunduğunu doğrulamak.
+
 ## 2026-11-24
 - Proje GitHub'a taşındı; notlar README ve docs/ altına aktarıldı.
 
@@ -14,6 +19,6 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Mekanik yerleşim kararlaştırıldı (hazne, boru, kapak plakası, tartı konumu) — bkz. proje-notlari.md.
 
 ## Sıradaki adımlar
-1. Kırmızı E+ kablosunu yeniden lehimle, `hx711_test.py` ile ağırlık değişimini doğrula.
+1. ~~Kırmızı E+ kablosunu yeniden lehimle~~ ✓ — `tarti_test.py` ile ağırlık değişimini doğrula.
 2. Servoyu rafın altına sabitle, kapak plakasını takıp aç/kapa dene.
 3. Hazne + boruyu yerleştir, mama akışını test et.

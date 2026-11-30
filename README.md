@@ -34,7 +34,8 @@ Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [d
 
 - [x] Servo testi (kapalı 90°, açık 0°)
 - [x] Pi ↔ HX711 haberleşmesi
-- [ ] Load cell E+ (kırmızı) kablosunun yeniden lehimlenmesi
+- [x] Load cell E+ (kırmızı) kablosunun yeniden lehimlenmesi
+- [ ] Tartının ağırlık okuduğunun doğrulanması (`src/tarti_test.py`)
 - [x] Tartı montajı (perçin ayaklar sabitlenecek)
 - [ ] Servo ve kapak montajı
 - [ ] Hazne ve boru
