@@ -28,4 +28,6 @@
 ## HX711 durumu
 - Pi ↔ HX711 haberleşmesi çalışıyor (lgpio ile bit-bang okuma). Boşta gürültü ~±20 birim.
 - Load cell sinyali gelmiyordu: kırmızı kablonun (E+) lehimi kopuk çıktı, yeniden lehimlenmesi gerekiyor.
-- Kablolar: kırmızı E+, siyah E−, beyaz A+, yeşil A− (beyaz/yeşil standarttan ters).
+- Kablolar (2026-12-09 kontrol edildi, standart sıra): kırmızı E+, siyah E−, beyaz A−, yeşil A+; B−/B+ boş.
+  Kart üstünde yukarıdan aşağı: E+, E−, A−, A+, B−, B+.
+- Yük konunca ham değer eksi yönde geliyor → kodda `TERS = True` ile işaret çevriliyor.

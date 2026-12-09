@@ -14,7 +14,7 @@ import lgpio
 
 DT = 5    # HX711 DT  -> GPIO5 (pin 29)
 SCK = 6   # HX711 SCK -> GPIO6 (pin 31)
-TERS = True  # load cell A+/A- ters bağlı, işareti çevir
+TERS = True  # yük konunca değer eksi yönde geliyor, işareti çevir
 
 h = lgpio.gpiochip_open(0)
 lgpio.gpio_claim_input(h, DT)

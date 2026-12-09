@@ -14,4 +14,4 @@ Otomatik kedi mama kabı — Raspberry Pi 3B+ dönem ödevi. Genel bilgi README.
 
 ## Donanım sabitleri
 - Servo: GPIO18, AngularServo(min_angle=0, max_angle=180, min_pulse_width=0.0005, max_pulse_width=0.0025, initial_angle=None). KAPALI=90°, AÇIK=0°, hareketten sonra detach().
-- HX711: DT=GPIO5, SCK=GPIO6, lgpio ile bit-bang okuma. Load cell A+/A− ters bağlı → okunan değerin işareti çevrilmeli.
+- HX711: DT=GPIO5, SCK=GPIO6, lgpio ile bit-bang okuma. Yük konunca ham değer eksi yönde geliyor → okunan değerin işareti çevrilmeli (`TERS = True`). Ölçek katsayısı Pi'de ~/tarti_katsayi.txt'de.

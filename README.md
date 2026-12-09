@@ -27,7 +27,7 @@ Dönem ödevi: Raspberry Pi 3B+ ile, servo kapaklı hazneden mama döken ve tart
 | Servo kırmızı | 5V (pin 2) |
 | Servo turuncu | GPIO18 (pin 12) |
 
-Load cell → HX711: kırmızı E+, siyah E−, beyaz A+, yeşil A− (beyaz/yeşil standarttan ters; işaret kodda düzeltilecek).
+Load cell → HX711 (kart üstünde yukarıdan aşağı E+, E−, A−, A+, B−, B+): kırmızı E+, siyah E−, beyaz A−, yeşil A+; B boş. Yük konunca ham değer eksi yönde geldiği için kodda işaret çevriliyor (`TERS = True`).
 
 ## Durum
 Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [docs/proje-notlari.md](docs/proje-notlari.md)
