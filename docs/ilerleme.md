@@ -6,7 +6,9 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Load cell kabloları HX711'e bağlandı, test kodu Pi'de Thonny ile `~/deneme.py` olarak çalıştırıldı (terminale uzun kod yapıştırma yarım kaldı; Thonny daha sağlam).
 - **Tartı ağırlık okuyor ✓** Dara ≈ −395.350; yük konunca fark ≈ +74.000 (kararlı, ±50); yük kalkınca ~0'a dönüyor.
 - İşaret doğru (`TERS = True` kalıyor). Boşta gürültü ±50, birkaç dakikada ~−300'lük yavaş kayma var (ısınma / sabitlenmemiş ayaklar) — her dökmeden önce dara alınarak çözülecek.
-- Sırada: 1 kg paketle ölçek katsayısını bulmak.
+- HX711 lehimleri fotoğrafla kontrol edildi: köprü yok, sıra standart (kırmızı E+, siyah E−, beyaz A−, yeşil A+). Kablolar bantla sabitlenecek.
+- `src/kalibrasyon.py` eklendi: hassas tartıda tartılmış bir cisimle katsayıyı bulur, Pi'de ~/tarti_katsayi.txt'ye yazar, canlı gram gösterir.
+- Sırada: kalibrasyonu Pi'de çalıştırmak (Thonny'de `ayar.py` olarak), ikinci bir cisimle hassas tartıya karşı doğrulamak.
 
 ## 2026-11-30
 - Load cell'in kırmızı (E+) kablosu yeniden lehimlendi.
@@ -25,6 +27,6 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Mekanik yerleşim kararlaştırıldı (hazne, boru, kapak plakası, tartı konumu) — bkz. proje-notlari.md.
 
 ## Sıradaki adımlar
-1. ~~Kırmızı E+ kablosunu yeniden lehimle~~ ✓ — ~~`tarti_test.py` ile ağırlık değişimini doğrula~~ ✓ — 1 kg paketle kalibrasyon.
+1. ~~Kırmızı E+ kablosunu yeniden lehimle~~ ✓ — ~~`tarti_test.py` ile ağırlık değişimini doğrula~~ ✓ — hassas tartıyla kalibrasyon (`kalibrasyon.py`).
 2. Servoyu rafın altına sabitle, kapak plakasını takıp aç/kapa dene.
 3. Hazne + boruyu yerleştir, mama akışını test et.
