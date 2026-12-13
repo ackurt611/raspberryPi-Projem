@@ -9,6 +9,7 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - `kalibrasyon.py`: fark çok küçük ya da eksi çıkarsa yanlış katsayı kaydetmeden uyarıp duruyor.
 - Servo takıldı, hazne ağzı ayarlandı. `aci.py` ile doğrulandı: 90° ağzı kapatıyor, 0° açıyor (koddaki ayarlarla aynı).
 - `src/besleme.py` eklendi: **saatli besleme** — belirli saatlerde (08:00, 20:00) kaba bakar, mama 20 g'ın altındaysa 50 g'a doldurur. Sürekli doldurma fikri bırakıldı (kedi sınırsız yer). Kap kaldırılma, hazne boş, zaman aşımı korumaları var; tartı bozuksa `MOD = "sure"`. Sahte donanımla simülasyonda denendi, Pi'de henüz değil.
+- Tartı montajı fotoğrafla kontrol edildi: load cell iki akriliğe doğru bağlı (bir uç alt, bir uç üst); etiketteki ok yukarı bakıyor → hücre ters takılı, `TERS = True` bunun sonucu, söküp çevrilmeyecek. Perçin ayakların uçları üst akriliğe değmemeli.
 - Sunum 16 Aralık → yeni kit yetişmeyebilir. Plan: kırmızı kabloyu yerel bir tamirciye/elektronikçiye lehimletmek, olmazsa süre moduyla sunmak.
 
 ## 2026-12-09
@@ -36,6 +37,8 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Mekanik yerleşim kararlaştırıldı (hazne, boru, kapak plakası, tartı konumu) — bkz. proje-notlari.md.
 
 ## Sıradaki adımlar
-1. Yeni load cell + HX711 kitini bağla (klemens, kabloları sabitle), `tarti_test.py` ile doğrula, hassas tartıyla kalibrasyon (`kalibrasyon.py`).
-2. Servoyu rafın altına sabitle, kapak plakasını takıp aç/kapa dene.
-3. Hazne + boruyu yerleştir, mama akışını test et.
+1. (14 Aralık) Kırmızı E+ kablosunu lehimle; kabloları karta ve alt akriliğe sabitle (gevşek halka bırak). `deneme.py` ile test: dara yüz binler civarı, yükte fark binlerce birim, kablo sallanınca değer zıplamıyor.
+2. Boş kap tartıdayken `ayar.py` ile kalibrasyon, ikinci cisimle doğrulama.
+3. Gerçek mamayla `aci.py` testi: sızıntı, kapak sarkması, akış, sıkışma.
+4. `besleme.py`'yi Pi'ye aktar, ilk tam deneme, `PAY` ayarı, 3–4 deneme sonucu tablo.
+5. (15 Aralık) Video, Pi'yi telefon hotspot'una bağlama, sunum hazırlığı.
