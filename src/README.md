@@ -13,4 +13,5 @@ Planlanan:
 - `main.py` — hedef gramaja kadar mama dökme
 
 Ana program:
-- `besleme.py` — tek dosyalık besleme programı (Thonny'de Run). Tartı çalışıyorsa istenen gramı tartarak döker, çalışmıyorsa süreyle döker (`SANIYEDE_GRAM`, `MOD = "akis_testi"` ile ölçülür).
+- `besleme.py` — tek dosyalık ana program (Thonny'de Run). Belirli saatlerde (`BESLEME_SAATLERI`, varsayılan 08:00 ve 20:00) kabı tartar; mama `ALT_SINIR`'ın (20 g) altındaysa kabı `UST_HEDEF`'e (50 g) kadar doldurur, değilse dokunmaz. Başlarken boş kap tartıya konup dara alınır; `BASLARKEN_KONTROL = True` ile açılışta hemen bir kontrol yapar (sunum için). Güvenlik: kap kaldırılırsa kapak hemen kapanır, mama akmazsa (hazne boş) uyarır, kapak en fazla 20 sn açık kalır. Her kontrol `~/besleme_gunlugu.csv`'ye yazılır.
+- Tartı bozuksa `MOD = "sure"`: aynı saatlerde kapak süreyle açılır (`SANIYEDE_GRAM`, `MOD = "akis_testi"` ile ölçülür).

@@ -7,7 +7,8 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Pi gücü normal (kırmızı LED sürekli yanıyor); HX711 tarafındaki 4 lehim fotoğrafta sağlam göründü.
 - Kabloları kontrol ederken load cell'in kırmızı (E+) kablosu yine koptu (ikinci kez). Tamir yerine yeni load cell + HX711 kiti alınmasına karar verildi (tercihen 5 kg; bağlantı klemensle, kablolar karta sabitlenecek).
 - `kalibrasyon.py`: fark çok küçük ya da eksi çıkarsa yanlış katsayı kaydetmeden uyarıp duruyor.
-- `src/besleme.py` eklendi: tek dosyalık ana program; tartı varsa gramla, yoksa süreyle döker (sahte donanımla simülasyonda denendi, Pi'de henüz değil).
+- Servo takıldı, hazne ağzı ayarlandı (açı ayarı `aci.py` ile yapılacak).
+- `src/besleme.py` eklendi: **saatli besleme** — belirli saatlerde (08:00, 20:00) kaba bakar, mama 20 g'ın altındaysa 50 g'a doldurur. Sürekli doldurma fikri bırakıldı (kedi sınırsız yer). Kap kaldırılma, hazne boş, zaman aşımı korumaları var; tartı bozuksa `MOD = "sure"`. Sahte donanımla simülasyonda denendi, Pi'de henüz değil.
 - Sunum 16 Aralık → yeni kit yetişmeyebilir. Plan: kırmızı kabloyu yerel bir tamirciye/elektronikçiye lehimletmek, olmazsa süre moduyla sunmak.
 
 ## 2026-12-09

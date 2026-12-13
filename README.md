@@ -42,7 +42,8 @@ Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [d
 - [ ] Hazne ve boru
 - [ ] Pi + HX711'in arka panele montajı
 - [ ] Kalibrasyon
-- [x] Ana kod taslağı (`src/besleme.py`, tartılı + süreli mod; Pi'de denenecek)
+- [x] Servo montajı (açı ayarı yapılacak)
+- [x] Ana kod: saatli besleme (`src/besleme.py`; Pi'de denenecek)
 
 ## Klasörler
 - `src/` — Pi'de çalışan Python kodları

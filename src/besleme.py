@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Otomatik kedi mama kabi - ana besleme programi (tek dosya, Thonny'de Run).
+"""Otomatik kedi mama kabi - ana program (tek dosya, Thonny'de Run).
 
-Iki modda calisir:
-  "tarti": kaba istenen gram kadar mama EKLENENE kadar kapak acik kalir
-           (HX711 + load cell, katsayi ~/tarti_katsayi.txt).
-  "sure" : tarti yoksa/bozuksa kapak, gram / SANIYEDE_GRAM saniye acik kalir.
-  "akis_testi": kapagi AKIS_TEST_SN saniye acar; dokulen mamayi mutfak
-           tartisinda tart, gram / AKIS_TEST_SN = SANIYEDE_GRAM.
-MOD = "oto" ise tarti calisiyorsa "tarti", calismiyorsa "sure" secilir.
+MOD = "saatli" (asil mod):
+  BESLEME_SAATLERI'nde kap tartilir. Mama ALT_SINIR'in altindaysa kap
+  UST_HEDEF'e kadar doldurulur, degilse dokunulmaz. Baslarken BOS kap tartiya
+  konup dara alinir; program acik kaldigi surece calisir.
+MOD = "sure" (yedek, tarti bozuksa):
+  Ayni saatlerde kapak VARSAYILAN_GRAM / SANIYEDE_GRAM saniye acik kalir.
+MOD = "akis_testi":
+  Kapak AKIS_TEST_SN saniye acilir; dokulen mamayi mutfak tartisinda tart,
+  gram / AKIS_TEST_SN = SANIYEDE_GRAM.
+Durdurmak icin Ctrl+C. Kapak acik kalirsa aci.py ile 90 yaz.
 """
+import datetime
 import os
 import statistics
 import time
@@ -17,16 +21,24 @@ import lgpio
 from gpiozero import AngularServo
 
 # ---------------- AYARLAR ----------------
-MOD = "oto"            # "oto", "tarti", "sure" veya "akis_testi"
-VARSAYILAN_GRAM = 40   # Enter'a basilirsa dokulecek miktar
+MOD = "saatli"         # "saatli", "sure" veya "akis_testi"
 
-SANIYEDE_GRAM = 15.0   # sure modu icin: akis_testi ile olcup buraya yaz
-AKIS_TEST_SN = 2.0
+BESLEME_SAATLERI = ["08:00", "20:00"]  # kontrol saatleri (SS:DD)
+BASLARKEN_KONTROL = True  # program baslayinca hemen bir kontrol yapsin (sunum icin)
 
-PAY = 3                # tarti modu: hedefe bu kadar gram kala kapat (havadaki mama)
+ALT_SINIR = 20         # kontrol aninda mama bu gramin altindaysa doldur
+UST_HEDEF = 50         # kabi bu grama kadar doldur
+PAY = 3                # hedefe bu kadar gram kala kapat (havadaki mama icin)
+KAP_YOK_ESIGI = -15    # bundan dusuk okuma = kap tartidan kaldirilmis, dokme!
+GECIKME_DK = 60        # kontrol yapilamazsa (kap yok vb.) kac dakika tekrar denensin
+
 MAX_SURE = 20          # kapak en fazla kac saniye acik kalsin (guvenlik)
-AKIS_SURESI = 5        # tarti modu: bu kadar sn artis yoksa hazne bos say
+AKIS_SURESI = 5        # bu kadar sn mama artmazsa hazne bos say
 AKIS_ESIGI = 2         # artis sayilacak en az gram
+
+VARSAYILAN_GRAM = 40   # sure modu: her saatte dokulecek yaklasik miktar
+SANIYEDE_GRAM = 15.0   # sure modu: akis_testi ile olcup buraya yaz
+AKIS_TEST_SN = 2.0
 
 SERVO_PIN = 18
 KAPALI = 90
@@ -36,6 +48,7 @@ DT = 5                 # HX711 DT  -> GPIO5 (pin 29)
 SCK = 6                # HX711 SCK -> GPIO6 (pin 31)
 TERS = True            # yuk konunca ham deger eksi yonde geliyor
 KATSAYI_DOSYASI = os.path.expanduser("~/tarti_katsayi.txt")
+GUNLUK = os.path.expanduser("~/besleme_gunlugu.csv")
 # -----------------------------------------
 
 servo = AngularServo(SERVO_PIN, min_angle=0, max_angle=180,
@@ -94,71 +107,159 @@ def katsayi_oku():
         return None
 
 
-def tarti_hazir_mi():
-    katsayi = katsayi_oku()
-    if katsayi is None:
-        print("Gecerli tarti katsayisi yok (~/tarti_katsayi.txt).")
-        return None
-    if ortalama_oku(5) is None:
-        print("HX711'den veri gelmiyor.")
-        return None
-    return katsayi
+def gunluge_yaz(once, sonra, sonuc):
+    yeni = not os.path.exists(GUNLUK)
+    with open(GUNLUK, "a") as f:
+        if yeni:
+            f.write("tarih,once_g,sonra_g,sonuc\n")
+        f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')},{once:.1f},{sonra:.1f},{sonuc}\n")
 
 
-def besle_sure(gram):
-    sure = min(gram / SANIYEDE_GRAM, MAX_SURE)
-    print(f"[sure modu] Kapak {sure:.1f} sn acik kalacak (~{gram:.0f} g).")
-    ac()
-    try:
-        time.sleep(sure)
-    finally:
-        kapat()
-    print("Bitti.")
-
-
-def besle_tarti(gram, katsayi):
-    print("[tarti modu] Kaba dokunma, dara aliniyor...")
-    dara = ortalama_oku(15)
-    if dara is None:
-        print("Tarti okunamadi, sure moduna geciliyor.")
-        besle_sure(gram)
-        return
-
-    def eklenen(adet=3):
-        d = ortalama_oku(adet)
-        return None if d is None else (d - dara) / katsayi
-
-    hedef = gram - PAY
-    sonuc = "tamam"
+def doldur(gram_oku, once):
+    """Kapagi acar, kap UST_HEDEF'e ulasinca kapatir."""
+    print(f">>> Kapta {once:.1f} g var, {UST_HEDEF} g'a dolduruluyor...")
+    sonuc = "dolduruldu"
     ac()
     t0 = son_ilerleme_zamani = time.monotonic()
-    son_ilerleme_gram = 0.0
+    son_ilerleme_gram = once
     try:
         while True:
-            g = eklenen()
+            g = gram_oku(3)
             simdi = time.monotonic()
             if g is not None:
-                print(f"  {g:6.1f} g")
-                if g >= hedef:
+                print(f"    {g:6.1f} g")
+                if g < KAP_YOK_ESIGI:
+                    sonuc = "kap_kaldirildi"
+                    break
+                if g >= UST_HEDEF - PAY:
                     break
                 if g - son_ilerleme_gram >= AKIS_ESIGI:
                     son_ilerleme_gram = g
                     son_ilerleme_zamani = simdi
             if simdi - son_ilerleme_zamani > AKIS_SURESI:
-                sonuc = "mama akmiyor: hazne bos ya da boru tikali"
+                sonuc = "hazne_bos"
                 break
             if simdi - t0 > MAX_SURE:
-                sonuc = "sure doldu, guvenlik icin kapatildi"
+                sonuc = "zaman_asimi"
                 break
     finally:
-        kapat()  # hata ya da Stop olsa bile kapak kapanir
-
+        kapat()  # hata olsa bile kapak kapanir
     time.sleep(1.5)  # havadaki mama dussun
-    son = eklenen(15)
-    if son is not None:
-        print(f"Bitti: {son:.1f} g eklendi (hedef {gram:.0f} g).")
-    if sonuc != "tamam":
-        print(f"UYARI: {sonuc}")
+    sonra = gram_oku(15)
+    sonra = once if sonra is None else sonra
+    print(f"<<< Kapak kapandi. Kapta {sonra:.1f} g var.")
+    if sonuc == "hazne_bos":
+        print("UYARI: Mama akmiyor. Hazne bos ya da boru tikali.")
+    elif sonuc == "kap_kaldirildi":
+        print("UYARI: Kap kaldirildi, kapak hemen kapatildi.")
+    elif sonuc == "zaman_asimi":
+        print("UYARI: Sure doldu, guvenlik icin kapak kapatildi.")
+    gunluge_yaz(once, sonra, sonuc)
+
+
+def tarti_kontrol_hazirla():
+    """Dara alir; saatte cagrilacak kontrol fonksiyonunu ve tartma fonksiyonunu doner."""
+    katsayi = katsayi_oku()
+    if katsayi is None:
+        raise SystemExit("Gecerli tarti katsayisi yok: once ayar.py ile kalibrasyon yap.\n"
+                         "Tarti bozuksa MOD = \"sure\" yap.")
+    input("BOS mama kabini tartinin ortasina koy, sonra Enter'a bas...")
+    print("Dara aliniyor, dokunma...")
+    dara = ortalama_oku(30)
+    if dara is None:
+        raise SystemExit("HX711'den veri gelmiyor: baglantilari kontrol et.")
+
+    def gram_oku(adet=10):
+        d = ortalama_oku(adet)
+        return None if d is None else (d - dara) / katsayi
+
+    def kontrol():
+        """True: kontrol yapildi. False: yapilamadi, sonra tekrar denenecek."""
+        g = gram_oku(20)
+        if g is None:
+            print("Tarti okunamadi, tekrar denenecek.")
+            return False
+        if g < KAP_YOK_ESIGI:
+            print("Kap tartida degil, mama dokulmedi. Kabi geri koy, tekrar denenecek.")
+            return False
+        if g < ALT_SINIR:
+            doldur(gram_oku, g)
+        else:
+            print(f"Kapta {g:.1f} g var (sinir {ALT_SINIR} g), mama eklenmedi.")
+            gunluge_yaz(g, g, "yeterli")
+        return True
+
+    return kontrol, gram_oku
+
+
+def sure_kontrol():
+    sure = min(VARSAYILAN_GRAM / SANIYEDE_GRAM, MAX_SURE)
+    print(f">>> [sure modu] Kapak {sure:.1f} sn acik kalacak (~{VARSAYILAN_GRAM} g).")
+    ac()
+    try:
+        time.sleep(sure)
+    finally:
+        kapat()
+    print("<<< Kapak kapandi.")
+    return True
+
+
+def saat_zamani(gun, saat):
+    ss, dd = (int(x) for x in saat.split(":"))
+    return datetime.datetime.combine(gun, datetime.time(ss, dd))
+
+
+def sonraki_kontrol(simdi, yapilanlar):
+    adaylar = []
+    for ek_gun in (0, 1):
+        gun = simdi.date() + datetime.timedelta(days=ek_gun)
+        for s in BESLEME_SAATLERI:
+            t = saat_zamani(gun, s)
+            if t > simdi and (gun, s) not in yapilanlar:
+                adaylar.append(t)
+    if not adaylar:
+        return "-"
+    t = min(adaylar)
+    return t.strftime("%H:%M") + (" (yarin)" if t.date() > simdi.date() else "")
+
+
+def zamanlayici(kontrol, gram_oku=None):
+    yapilanlar = set()       # (gun, saat) ciftleri
+    son_deneme = {}          # basarisiz denemeleri dakikada bire sinirla
+    simdi = datetime.datetime.now()
+    if BASLARKEN_KONTROL:
+        print("\nBaslangic kontrolu:")
+        if kontrol():
+            # su an zaten bir saat araligindaysak onu tekrar yapma
+            for s in BESLEME_SAATLERI:
+                t = saat_zamani(simdi.date(), s)
+                if t <= simdi < t + datetime.timedelta(minutes=GECIKME_DK):
+                    yapilanlar.add((simdi.date(), s))
+    print(f"\nKontrol saatleri: {', '.join(BESLEME_SAATLERI)}. Durdurmak icin Ctrl+C.")
+    son_durum = 0.0
+    while True:
+        simdi = datetime.datetime.now()
+        for s in BESLEME_SAATLERI:
+            anahtar = (simdi.date(), s)
+            t = saat_zamani(simdi.date(), s)
+            if anahtar in yapilanlar or not (t <= simdi < t + datetime.timedelta(minutes=GECIKME_DK)):
+                continue
+            if time.monotonic() - son_deneme.get(anahtar, -1e9) < 60:
+                continue
+            print(f"\n[{simdi:%H:%M}] {s} kontrolu:")
+            son_deneme[anahtar] = time.monotonic()
+            if kontrol():
+                yapilanlar.add(anahtar)
+                son_durum = 0.0
+        if time.monotonic() - son_durum >= 60:
+            durum = f"[{simdi:%H:%M}] Sonraki kontrol: {sonraki_kontrol(simdi, yapilanlar)}"
+            if gram_oku is not None:
+                g = gram_oku(5)
+                if g is not None:
+                    durum += f" | Kapta: {g:.1f} g"
+            print(durum)
+            son_durum = time.monotonic()
+        time.sleep(5)
 
 
 def akis_testi():
@@ -175,31 +276,14 @@ def akis_testi():
 
 try:
     kapat()
-    if MOD == "akis_testi":
+    if MOD == "saatli":
+        zamanlayici(*tarti_kontrol_hazirla())
+    elif MOD == "sure":
+        zamanlayici(sure_kontrol)
+    elif MOD == "akis_testi":
         akis_testi()
     else:
-        katsayi = None
-        if MOD in ("oto", "tarti"):
-            katsayi = tarti_hazir_mi()
-            if katsayi is None and MOD == "tarti":
-                raise SystemExit("Tarti hazir degil. MOD = \"sure\" yap ya da tartiyi duzelt.")
-        print("Mod:", "TARTI" if katsayi else "SURE")
-        while True:
-            yanit = input(f"\nKac gram mama? (Enter = {VARSAYILAN_GRAM}, cikis = q): ").strip()
-            if yanit.lower() == "q":
-                break
-            try:
-                gram = float(yanit.replace(",", ".")) if yanit else VARSAYILAN_GRAM
-            except ValueError:
-                print("Sadece rakam yaz.")
-                continue
-            if not 0 < gram <= 300:
-                print("1 ile 300 gram arasi bir deger yaz.")
-                continue
-            if katsayi:
-                besle_tarti(gram, katsayi)
-            else:
-                besle_sure(gram)
+        print('MOD "saatli", "sure" ya da "akis_testi" olmali.')
 except KeyboardInterrupt:
     print("\nDurduruldu.")
 finally:
