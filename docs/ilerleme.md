@@ -5,12 +5,12 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 ## 2026-12-13
 - Kalibrasyon denendi (`ayar.py`, 264 g cisim): Dara −2.532 (9 Aralık'ta ≈ −395.350), fark −2 → load cell'den sinyal yok, katsayı geçersiz (−0,01).
 - Pi gücü normal (kırmızı LED sürekli yanıyor); HX711 tarafındaki 4 lehim fotoğrafta sağlam göründü.
-- Kabloları kontrol ederken load cell'in kırmızı (E+) kablosu yine koptu (ikinci kez). Tamir yerine yeni load cell + HX711 kiti alınmasına karar verildi (tercihen 5 kg; bağlantı klemensle, kablolar karta sabitlenecek).
+- Kabloları kontrol ederken load cell'in kırmızı (E+) kablosu yine koptu (ikinci kez). Yeni load cell + HX711 kiti araştırıldı (tercihen 5 kg); sunum yakın olduğu için önce kablo yeniden lehimlenecek, kit yedek.
 - `kalibrasyon.py`: fark çok küçük ya da eksi çıkarsa yanlış katsayı kaydetmeden uyarıp duruyor.
 - Servo takıldı, hazne ağzı ayarlandı. `aci.py` ile doğrulandı: 90° ağzı kapatıyor, 0° açıyor (koddaki ayarlarla aynı).
 - `src/besleme.py` eklendi: **saatli besleme** — belirli saatlerde (08:00, 20:00) kaba bakar, mama 20 g'ın altındaysa 50 g'a doldurur. Sürekli doldurma fikri bırakıldı (kedi sınırsız yer). Kap kaldırılma, hazne boş, zaman aşımı korumaları var; tartı bozuksa `MOD = "sure"`. Sahte donanımla simülasyonda denendi, Pi'de henüz değil.
 - Tartı montajı fotoğrafla kontrol edildi: load cell iki akriliğe doğru bağlı (bir uç alt, bir uç üst); etiketteki ok yukarı bakıyor → hücre ters takılı, `TERS = True` bunun sonucu, söküp çevrilmeyecek. Perçin ayakların uçları üst akriliğe değmemeli.
-- Sunum 16 Aralık → yeni kit yetişmeyebilir. Plan: kırmızı kabloyu yerel bir tamirciye/elektronikçiye lehimletmek, olmazsa süre moduyla sunmak.
+- Sunum 16 Aralık → yeni kit yetişmeyebilir. Plan: kırmızı kabloyu 14 Aralık'ta lehimlemek (gerekirse tamirciye), olmazsa süre moduyla sunmak.
 
 ## 2026-12-09
 - Load cell kabloları HX711'e bağlandı, test kodu Pi'de Thonny ile `~/deneme.py` olarak çalıştırıldı (terminale uzun kod yapıştırma yarım kaldı; Thonny daha sağlam).
