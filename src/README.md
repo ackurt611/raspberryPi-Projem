@@ -11,3 +11,6 @@ Pi'de olup henüz eklenmeyenler:
 
 Planlanan:
 - `main.py` — hedef gramaja kadar mama dökme
+
+Ana program:
+- `besleme.py` — tek dosyalık besleme programı (Thonny'de Run). Tartı çalışıyorsa istenen gramı tartarak döker, çalışmıyorsa süreyle döker (`SANIYEDE_GRAM`, `MOD = "akis_testi"` ile ölçülür).

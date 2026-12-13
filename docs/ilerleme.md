@@ -7,7 +7,8 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Pi gücü normal (kırmızı LED sürekli yanıyor); HX711 tarafındaki 4 lehim fotoğrafta sağlam göründü.
 - Kabloları kontrol ederken load cell'in kırmızı (E+) kablosu yine koptu (ikinci kez). Tamir yerine yeni load cell + HX711 kiti alınmasına karar verildi (tercihen 5 kg; bağlantı klemensle, kablolar karta sabitlenecek).
 - `kalibrasyon.py`: fark çok küçük ya da eksi çıkarsa yanlış katsayı kaydetmeden uyarıp duruyor.
-- Sırada: yeni kit gelince bağlantı + `tarti_test.py` + kalibrasyon. Bu arada servo/kapak montajı; istenirse süreyle dökme (yedek mod).
+- `src/besleme.py` eklendi: tek dosyalık ana program; tartı varsa gramla, yoksa süreyle döker (sahte donanımla simülasyonda denendi, Pi'de henüz değil).
+- Sunum 16 Aralık → yeni kit yetişmeyebilir. Plan: kırmızı kabloyu yerel bir tamirciye/elektronikçiye lehimletmek, olmazsa süre moduyla sunmak.
 
 ## 2026-12-09
 - Load cell kabloları HX711'e bağlandı, test kodu Pi'de Thonny ile `~/deneme.py` olarak çalıştırıldı (terminale uzun kod yapıştırma yarım kaldı; Thonny daha sağlam).
