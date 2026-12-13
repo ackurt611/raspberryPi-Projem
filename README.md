@@ -38,7 +38,7 @@ Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [d
 - [x] Tartının ağırlık okuduğunun doğrulanması (`src/tarti_test.py`)
 - [ ] Yeni load cell + HX711 kiti (eski load cell'in E+ kablosu 13 Aralık'ta tekrar koptu)
 - [x] Tartı montajı (perçin ayaklar sabitlenecek)
-- [x] Servo ve kapak montajı (açı ayarı yapılacak)
+- [x] Servo ve kapak montajı (kapalı 90°, açık 0° doğrulandı)
 - [x] Hazne ve boru (ağız ayarlandı)
 - [ ] Pi + HX711'in arka panele montajı
 - [ ] Kalibrasyon
