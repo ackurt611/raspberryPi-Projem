@@ -2,6 +2,13 @@
 
 Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 
+## 2026-12-13
+- Kalibrasyon denendi (`ayar.py`, 264 g cisim): Dara −2.532 (9 Aralık'ta ≈ −395.350), fark −2 → load cell'den sinyal yok, katsayı geçersiz (−0,01).
+- Pi gücü normal (kırmızı LED sürekli yanıyor); HX711 tarafındaki 4 lehim fotoğrafta sağlam göründü.
+- Kabloları kontrol ederken load cell'in kırmızı (E+) kablosu yine koptu (ikinci kez). Tamir yerine yeni load cell + HX711 kiti alınmasına karar verildi (tercihen 5 kg; bağlantı klemensle, kablolar karta sabitlenecek).
+- `kalibrasyon.py`: fark çok küçük ya da eksi çıkarsa yanlış katsayı kaydetmeden uyarıp duruyor.
+- Sırada: yeni kit gelince bağlantı + `tarti_test.py` + kalibrasyon. Bu arada servo/kapak montajı; istenirse süreyle dökme (yedek mod).
+
 ## 2026-12-09
 - Load cell kabloları HX711'e bağlandı, test kodu Pi'de Thonny ile `~/deneme.py` olarak çalıştırıldı (terminale uzun kod yapıştırma yarım kaldı; Thonny daha sağlam).
 - **Tartı ağırlık okuyor ✓** Dara ≈ −395.350; yük konunca fark ≈ +74.000 (kararlı, ±50); yük kalkınca ~0'a dönüyor.
@@ -27,6 +34,6 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Mekanik yerleşim kararlaştırıldı (hazne, boru, kapak plakası, tartı konumu) — bkz. proje-notlari.md.
 
 ## Sıradaki adımlar
-1. ~~Kırmızı E+ kablosunu yeniden lehimle~~ ✓ — ~~`tarti_test.py` ile ağırlık değişimini doğrula~~ ✓ — hassas tartıyla kalibrasyon (`kalibrasyon.py`).
+1. Yeni load cell + HX711 kitini bağla (klemens, kabloları sabitle), `tarti_test.py` ile doğrula, hassas tartıyla kalibrasyon (`kalibrasyon.py`).
 2. Servoyu rafın altına sabitle, kapak plakasını takıp aç/kapa dene.
 3. Hazne + boruyu yerleştir, mama akışını test et.

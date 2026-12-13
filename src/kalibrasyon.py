@@ -60,8 +60,14 @@ try:
     print("Olculuyor, dokunma...")
     time.sleep(3)
     fark = ortalama_oku(30) - dara
-    katsayi = fark / gram
     print(f"\nFark: {fark:.0f}")
+    if abs(fark) < 500:  # bosta gurultu ~±50; bundan kucuk fark = sinyal yok
+        raise SystemExit("Fark cok kucuk: load cell'den sinyal gelmiyor. "
+                         "Load cell kablolarini (ozellikle kirmizi E+) kontrol et. Katsayi KAYDEDILMEDI.")
+    if fark < 0:
+        raise SystemExit("Fark eksi cikti: koddaki TERS degerini degistir "
+                         "(True ise False yap) ve tekrar calistir. Katsayi KAYDEDILMEDI.")
+    katsayi = fark / gram
     print(f"KATSAYI: {katsayi:.2f}  (1 gram = {katsayi:.2f} birim)")
     with open(KAYIT, "w") as f:
         f.write(f"{katsayi}\n")

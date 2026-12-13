@@ -36,6 +36,7 @@ Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [d
 - [x] Pi ↔ HX711 haberleşmesi
 - [x] Load cell E+ (kırmızı) kablosunun yeniden lehimlenmesi
 - [x] Tartının ağırlık okuduğunun doğrulanması (`src/tarti_test.py`)
+- [ ] Yeni load cell + HX711 kiti (eski load cell'in E+ kablosu 13 Aralık'ta tekrar koptu)
 - [x] Tartı montajı (perçin ayaklar sabitlenecek)
 - [ ] Servo ve kapak montajı
 - [ ] Hazne ve boru
