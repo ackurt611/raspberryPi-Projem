@@ -2,6 +2,12 @@
 
 Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 
+## 2026-12-14
+- Kırmızı E+ kablosu yeniden lehimlendi. Kodlar Pi'de `~/Downloads/deneme/` klasöründe (`deneme.py`, `ayar.py`, `aci.py`).
+- `deneme.py` testi: dara −395.704 (9 Aralık ile aynı), boşta fark ±100, 264 g ile fark ≈ 104.400 (±100, kararlı), kaldırınca ~−200'e dönüyor (~0,5 g).
+- **Kalibrasyon tamam:** boş kap (~320 g) tartıdayken 264 g ile KATSAYI = 395,70 (`~/tarti_katsayi.txt`). Canlı ölçüm 264,0–264,2 g.
+- Thonny bir ara görünmez kaldı ("Delegated to an existing Thonny instance"); çözüm `pkill -f thonny` ya da kodları terminalden `python3 ~/Downloads/deneme/...` ile çalıştırmak.
+
 ## 2026-12-13
 - Kalibrasyon denendi (`ayar.py`, 264 g cisim): Dara −2.532 (9 Aralık'ta ≈ −395.350), fark −2 → load cell'den sinyal yok, katsayı geçersiz (−0,01).
 - Pi gücü normal (kırmızı LED sürekli yanıyor); HX711 tarafındaki 4 lehim fotoğrafta sağlam göründü.
@@ -37,8 +43,7 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Mekanik yerleşim kararlaştırıldı (hazne, boru, kapak plakası, tartı konumu) — bkz. proje-notlari.md.
 
 ## Sıradaki adımlar
-1. (14 Aralık) Kırmızı E+ kablosunu lehimle; kabloları karta ve alt akriliğe sabitle (gevşek halka bırak). `deneme.py` ile test: dara yüz binler civarı, yükte fark binlerce birim, kablo sallanınca değer zıplamıyor.
-2. Boş kap tartıdayken `ayar.py` ile kalibrasyon, ikinci cisimle doğrulama.
+1. ~~Lehim~~ ✓ ~~Kalibrasyon~~ ✓ — tekrar/sallama testi ve ikinci cisimle doğrulama, sonra kabloları sabitle.
 3. Gerçek mamayla `aci.py` testi: sızıntı, kapak sarkması, akış, sıkışma.
 4. `besleme.py`'yi Pi'ye aktar, ilk tam deneme, `PAY` ayarı, 3–4 deneme sonucu tablo.
 5. (15 Aralık) Video, Pi'yi telefon hotspot'una bağlama, sunum hazırlığı.

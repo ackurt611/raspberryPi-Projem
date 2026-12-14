@@ -36,12 +36,12 @@ Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [d
 - [x] Pi ↔ HX711 haberleşmesi
 - [x] Load cell E+ (kırmızı) kablosunun yeniden lehimlenmesi
 - [x] Tartının ağırlık okuduğunun doğrulanması (`src/tarti_test.py`)
-- [ ] Load cell E+ (kırmızı) kablosunu tekrar lehimleme ve sabitleme (13 Aralık'ta tekrar koptu)
+- [x] Load cell E+ (kırmızı) kablosunu tekrar lehimleme (14 Aralık; sabitleme yapılacak)
 - [x] Tartı montajı (perçin ayaklar sabitlenecek)
 - [x] Servo ve kapak montajı (kapalı 90°, açık 0° doğrulandı)
 - [x] Hazne ve boru (ağız ayarlandı)
 - [ ] Pi + HX711'in arka panele montajı
-- [ ] Kalibrasyon
+- [x] Kalibrasyon (katsayı 395,70)
 - [x] Ana kod: saatli besleme (`src/besleme.py`; Pi'de denenecek)
 
 ## Klasörler
