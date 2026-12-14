@@ -6,6 +6,8 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Kırmızı E+ kablosu yeniden lehimlendi. Kodlar Pi'de `~/Downloads/deneme/` klasöründe (`deneme.py`, `ayar.py`, `aci.py`).
 - `deneme.py` testi: dara −395.704 (9 Aralık ile aynı), boşta fark ±100, 264 g ile fark ≈ 104.400 (±100, kararlı), kaldırınca ~−200'e dönüyor (~0,5 g).
 - **Kalibrasyon tamam:** boş kap (~320 g) tartıdayken 264 g ile KATSAYI = 395,70 (`~/tarti_katsayi.txt`). Canlı ölçüm 264,0–264,2 g.
+- Huni sıkışması: protein hunisinin dişli boynu (~2 cm) mamayı tıkıyordu → huni sökülüp ağzı ~4,5–5 cm olacak şekilde kesildi. Raf deliğinden kapağa kadar boru (zımpara halkası, düz yüzü içte) ve ağzı kapatacak ~7×7 cm plaka yapılacak.
+- `besleme.py`: kontrol saatleri 08:00, 17:00, 00:00; kapta 15 g'dan az varsa 20 g'a tamamlanır (günde en fazla ~60 g).
 - Thonny bir ara görünmez kaldı ("Delegated to an existing Thonny instance"); çözüm `pkill -f thonny` ya da kodları terminalden `python3 ~/Downloads/deneme/...` ile çalıştırmak.
 
 ## 2026-12-13

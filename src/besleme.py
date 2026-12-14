@@ -23,11 +23,11 @@ from gpiozero import AngularServo
 # ---------------- AYARLAR ----------------
 MOD = "saatli"         # "saatli", "sure" veya "akis_testi"
 
-BESLEME_SAATLERI = ["08:00", "20:00"]  # kontrol saatleri (SS:DD)
+BESLEME_SAATLERI = ["08:00", "17:00", "00:00"]  # kontrol saatleri (SS:DD)
 BASLARKEN_KONTROL = True  # program baslayinca hemen bir kontrol yapsin (sunum icin)
 
-ALT_SINIR = 20         # kontrol aninda mama bu gramin altindaysa doldur
-UST_HEDEF = 50         # kabi bu grama kadar doldur
+ALT_SINIR = 15         # kontrol aninda mama bu gramin altindaysa doldur
+UST_HEDEF = 20         # kabi bu grama kadar doldur (ogun basina ~20 g, gunde en fazla ~60 g)
 PAY = 3                # hedefe bu kadar gram kala kapat (havadaki mama icin)
 KAP_YOK_ESIGI = -15    # bundan dusuk okuma = kap tartidan kaldirilmis, dokme!
 GECIKME_DK = 60        # kontrol yapilamazsa (kap yok vb.) kac dakika tekrar denensin
@@ -36,7 +36,7 @@ MAX_SURE = 20          # kapak en fazla kac saniye acik kalsin (guvenlik)
 AKIS_SURESI = 5        # bu kadar sn mama artmazsa hazne bos say
 AKIS_ESIGI = 2         # artis sayilacak en az gram
 
-VARSAYILAN_GRAM = 40   # sure modu: her saatte dokulecek yaklasik miktar
+VARSAYILAN_GRAM = 20   # sure modu: her saatte dokulecek yaklasik miktar
 SANIYEDE_GRAM = 15.0   # sure modu: akis_testi ile olcup buraya yaz
 AKIS_TEST_SN = 2.0
 
