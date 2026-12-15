@@ -9,7 +9,7 @@ Hocanın kuralları: kamera ve mikrofon açık, en fazla 7 dakika, ürünler kam
 - [ ] Pi açılınca arka planda başlayan program durduruldu: `pkill -f besleme.py; pkill -f aci.py`
 - [ ] Demo saati silindi: `sed -i 's/^BESLEME_SAATLERI = .*/BESLEME_SAATLERI = ["08:00", "17:00", "00:00"]/' ~/Downloads/deneme/besleme.py`
 - [ ] Terminalde `cd ~/Downloads/deneme && python3 besleme.py` yazılı, **Enter'a basılmadı**.
-- [ ] Video (en fazla 3 dk) bir oynatıcıda açık, başta duraklatılmış.
+- [ ] Kısaltılmış video (donanım tanıtımı ve başlatma kesilmiş, en fazla 3 dk) bir oynatıcıda açık, başta duraklatılmış.
 - [ ] Ekran paylaşımında "bilgisayar sesini paylaş" seçeneği denendi.
 - [ ] Bu not ekranın yanında ya da kâğıtta.
 
@@ -20,11 +20,19 @@ Hocanın kuralları: kamera ve mikrofon açık, en fazla 7 dakika, ürünler kam
 | 0:00–0:30 | 1. Giriş | Kamera, yüzün | Kendini ve projeyi tanıt |
 | 0:30–1:30 | 2. Parçalar | Kamera, cihaz | Parçaları sırayla göster |
 | 1:30–2:45 | 3. Nasıl çalışıyor + canlı | Kamera, cihaz | Enter'a bas, bir doldurma göster |
-| 2:45–5:45 | 4. Video | Ekran paylaşımı | Videoyu oynat, sus |
+| 2:45–5:45 | 4. Video | Ekran paylaşımı | Kedi yiyor → saat gelince kap kendiliğinden doluyor |
 | 5:45–6:30 | 5. Zorluklar | Kamera, yüzün | Paylaşımı durdur, iki sorunu anlat |
 | 6:30–7:00 | 6. Kapanış | Kamera, yüzün | Gelecek planı, teşekkür |
 
 Canlı gösterim videodan **önce** çünkü canlıda bir aksilik olursa video sistemin çalıştığını zaten kanıtlıyor.
+
+**İş bölümü:** canlıda parçalar, programın başlatılması ve bir doldurma; videoda sadece canlıda gösterilemeyen kısım: kedinin mamayı yemesi ve kontrol saati gelince kabın kendiliğinden dolması. Böylece aynı şey iki kez gösterilmiyor.
+
+### Videoyu kısaltma (CapCut)
+- **Kes:** baştaki donanım tanıtımı (canlıda yapılıyor) ve terminale komut yazıp başlattığın kısım (canlıda yapılıyor).
+- **Kes:** kontrol saatini beklediğin boş anlar.
+- **Bırak:** kedinin mamayı yemesi → kontrol saati gelince kapağın açılması ve kabın dolması → kapanınca ekrandaki gram.
+- Hedef: en fazla 3 dakika (2,5 dk daha rahat).
 
 ### 1. Giriş (30 sn), kamera yüzünde
 > Merhaba hocam. Projem Raspberry Pi ile otomatik kedi mama kabı. Kedi evde yalnızken sistem günde üç kez kaptaki mamayı tartıyor; mama azaldıysa kabı kendisi dolduruyor.
@@ -55,7 +63,7 @@ Canlı gösterim videodan **önce** çünkü canlıda bir aksilik olursa video s
 de, videoya geç.
 
 ### 4. Video (en fazla 3 dk), ekran paylaşımı
-> Şimdi sistemin saatli kontrolde kendiliğinden doldurduğu videoyu açıyorum. Videoyu otomatik başlatmayı eklemeden önce çektiğim için başta programı elle başlatıyorum; program aynı, şimdi Pi açılınca bu adım kendiliğinden oluyor.
+> Canlıda kabı ben başlatınca doldurdu. Asıl görev ise kedi yedikten sonra kabı kendiliğinden doldurması. Bunu canlıda bekleyemeyeceğim için video çektim. Çekimde beklememek için kontrol saatini birkaç dakika sonrasına ayarlamıştım; normalde sabah 8, akşam 5 ve gece 12.
 
 Ekranı **bilgisayar sesiyle** paylaş, videoyu tam ekran oynat, bitene kadar konuşma. Bitince **paylaşımı durdur**.
 
