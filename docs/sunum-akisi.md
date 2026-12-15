@@ -39,7 +39,7 @@ Canlı gösterim videodan **önce** çünkü canlıda bir aksilik olursa video s
 > Bu servo motor; borunun ağzındaki kapağı açıp kapatıyor. Mama üstteki haznede duruyor, borudan inip kaba düşüyor.
 
 ### 3. Nasıl çalışıyor + canlı çalıştırma (1 dk 15 sn), kamera cihazda
-> Pi'yi prize takınca program kendiliğinden başlıyor; elektrik gidip gelse bile devam ediyor. Sistem sabah 8, akşam 5 ve gece 12'de kabı tartıyor. Kapta 15 gramdan az mama varsa kapağı açıyor, 20 grama yaklaşınca kapatıyor. Kap kaldırılırsa ya da hazne boşsa mama dökmüyor, uyarı veriyor. Normalde Pi açılınca kendisi başlıyor; size göstermek için şimdi elle başlatıyorum.
+> Sistem sabah 8, akşam 5 ve gece 12'de kabı tartıyor. Kapta 15 gramdan az mama varsa kapağı açıyor, 20 grama yaklaşınca kapatıyor. Kap kaldırılırsa ya da hazne boşsa mama dökmüyor, uyarı veriyor. Normalde Pi açılınca program kendisi başlıyor, elektrik gidip gelse bile devam ediyor; size göstermek için şimdi elle başlatıyorum.
 
 1. **Enter**'a bas → boş kabı tartının ortasına koy → **Enter**.
    > Önce boş kabı tartıp sıfırlıyor.
@@ -55,7 +55,7 @@ Canlı gösterim videodan **önce** çünkü canlıda bir aksilik olursa video s
 de, videoya geç.
 
 ### 4. Video (en fazla 3 dk), ekran paylaşımı
-> Şimdi sistemin saatli kontrolde kendiliğinden doldurduğu videoyu açıyorum.
+> Şimdi sistemin saatli kontrolde kendiliğinden doldurduğu videoyu açıyorum. Videoyu otomatik başlatmayı eklemeden önce çektiğim için başta programı elle başlatıyorum; program aynı, şimdi Pi açılınca bu adım kendiliğinden oluyor.
 
 Ekranı **bilgisayar sesiyle** paylaş, videoyu tam ekran oynat, bitene kadar konuşma. Bitince **paylaşımı durdur**.
 
