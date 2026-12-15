@@ -4,8 +4,8 @@
 MOD = "saatli" (asil mod):
   BESLEME_SAATLERI'nde kap tartilir. Mama ALT_SINIR'in altindaysa kap
   UST_HEDEF'e kadar doldurulur, degilse dokunulmaz. Doldurma darbeli: kapak
-  DOZ_SN kadar acilip kapanir, mama oturunca tartilir, hedefe kadar tekrarlanir. Baslarken BOS kap tartiya
-  konup dara alinir; program acik kaldigi surece calisir.
+  DOZ_SN kadar acilip kapanir, mama oturunca tartilir, hedefe kadar tekrarlanir.
+  Baslarken BOS kap tartiya konup dara alinir; program acik kaldigi surece calisir.
 MOD = "sure" (yedek, tarti bozuksa):
   Ayni saatlerde kapak VARSAYILAN_GRAM / SANIYEDE_GRAM saniye acik kalir.
 MOD = "akis_testi":
