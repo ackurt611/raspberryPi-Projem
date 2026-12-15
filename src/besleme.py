@@ -3,7 +3,8 @@
 
 MOD = "saatli" (asil mod):
   BESLEME_SAATLERI'nde kap tartilir. Mama ALT_SINIR'in altindaysa kap
-  UST_HEDEF'e kadar doldurulur, degilse dokunulmaz. Baslarken BOS kap tartiya
+  UST_HEDEF'e kadar doldurulur, degilse dokunulmaz. Doldurma darbeli: kapak
+  DOZ_SN kadar acilip kapanir, mama oturunca tartilir, hedefe kadar tekrarlanir. Baslarken BOS kap tartiya
   konup dara alinir; program acik kaldigi surece calisir.
 MOD = "sure" (yedek, tarti bozuksa):
   Ayni saatlerde kapak VARSAYILAN_GRAM / SANIYEDE_GRAM saniye acik kalir.
@@ -28,13 +29,16 @@ BASLARKEN_KONTROL = True  # program baslayinca hemen bir kontrol yapsin (sunum i
 
 ALT_SINIR = 15         # kontrol aninda mama bu gramin altindaysa doldur
 UST_HEDEF = 20         # kabi bu grama kadar doldur (ogun basina ~20 g, gunde en fazla ~60 g)
-PAY = 3                # hedefe bu kadar gram kala kapat (havadaki mama icin)
+PAY = 2                # hedefe bu kadar gram kala dur (son doz biraz asabilir)
 KAP_YOK_ESIGI = -15    # bundan dusuk okuma = kap tartidan kaldirilmis, dokme!
 GECIKME_DK = 60        # kontrol yapilamazsa (kap yok vb.) kac dakika tekrar denensin
 
-MAX_SURE = 20          # kapak en fazla kac saniye acik kalsin (guvenlik)
-AKIS_SURESI = 5        # bu kadar sn mama artmazsa hazne bos say
-AKIS_ESIGI = 2         # artis sayilacak en az gram
+DOZ_SN = 0.2           # her dozda kapak kac sn acik kalsin (doz cok buyukse azalt)
+OTURMA_SN = 1.0        # dozdan sonra mamanin dusup tartinin durmasi icin bekleme
+MAX_DOZ = 25           # en fazla kac doz (guvenlik)
+BOS_DOZ = 3            # art arda bu kadar dozda mama artmazsa hazne bos say
+DOZ_ESIGI = 0.5        # artis sayilacak en az gram
+MAX_SURE = 20          # sure modu: kapak en fazla kac saniye acik kalsin
 
 VARSAYILAN_GRAM = 20   # sure modu: her saatte dokulecek yaklasik miktar
 SANIYEDE_GRAM = 15.0   # sure modu: akis_testi ile olcup buraya yaz
@@ -115,36 +119,42 @@ def gunluge_yaz(once, sonra, sonuc):
         f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')},{once:.1f},{sonra:.1f},{sonuc}\n")
 
 
-def doldur(gram_oku, once):
-    """Kapagi acar, kap UST_HEDEF'e ulasinca kapatir."""
-    print(f">>> Kapta {once:.1f} g var, {UST_HEDEF} g'a dolduruluyor...")
-    sonuc = "dolduruldu"
-    ac()
-    t0 = son_ilerleme_zamani = time.monotonic()
-    son_ilerleme_gram = once
+def doz_ver():
+    """Kapagi DOZ_SN kadar acip kapatir (bir avuc mama)."""
     try:
-        while True:
-            g = gram_oku(3)
-            simdi = time.monotonic()
-            if g is not None:
-                print(f"    {g:6.1f} g")
-                if g < KAP_YOK_ESIGI:
-                    sonuc = "kap_kaldirildi"
-                    break
-                if g >= UST_HEDEF - PAY:
-                    break
-                if g - son_ilerleme_gram >= AKIS_ESIGI:
-                    son_ilerleme_gram = g
-                    son_ilerleme_zamani = simdi
-            if simdi - son_ilerleme_zamani > AKIS_SURESI:
-                sonuc = "hazne_bos"
+        servo.angle = ACIK
+        time.sleep(DOZ_SN)
+    finally:
+        servo_git(KAPALI, 0.4)
+
+
+def doldur(gram_oku, once):
+    """Darbeli doldurma: doz ver, tart, UST_HEDEF'e ulasana kadar tekrarla."""
+    print(f">>> Kapta {once:.1f} g var, {UST_HEDEF} g'a dolduruluyor...")
+    sonuc = "doz_siniri"
+    g = once
+    artmayan = 0
+    try:
+        for doz in range(1, MAX_DOZ + 1):
+            doz_ver()
+            time.sleep(OTURMA_SN)
+            okunan = gram_oku(5)
+            if okunan is None:
+                continue
+            print(f"    {doz}. doz -> {okunan:6.1f} g")
+            if okunan < KAP_YOK_ESIGI:
+                sonuc = "kap_kaldirildi"
                 break
-            if simdi - t0 > MAX_SURE:
-                sonuc = "zaman_asimi"
+            artmayan = artmayan + 1 if okunan - g < DOZ_ESIGI else 0
+            g = okunan
+            if g >= UST_HEDEF - PAY:
+                sonuc = "dolduruldu"
+                break
+            if artmayan >= BOS_DOZ:
+                sonuc = "hazne_bos"
                 break
     finally:
         kapat()  # hata olsa bile kapak kapanir
-    time.sleep(1.5)  # havadaki mama dussun
     sonra = gram_oku(15)
     sonra = once if sonra is None else sonra
     print(f"<<< Kapak kapandi. Kapta {sonra:.1f} g var.")
@@ -152,8 +162,8 @@ def doldur(gram_oku, once):
         print("UYARI: Mama akmiyor. Hazne bos ya da boru tikali.")
     elif sonuc == "kap_kaldirildi":
         print("UYARI: Kap kaldirildi, kapak hemen kapatildi.")
-    elif sonuc == "zaman_asimi":
-        print("UYARI: Sure doldu, guvenlik icin kapak kapatildi.")
+    elif sonuc == "doz_siniri":
+        print(f"UYARI: {MAX_DOZ} dozda hedefe ulasilamadi, guvenlik icin durduruldu.")
     gunluge_yaz(once, sonra, sonuc)
 
 

@@ -6,6 +6,8 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Yeni 5 kg load cell eski HX711'e lehimlendi (kırmızı E+, siyah E−, beyaz A+, yeşil A−).
 - `deneme.py`: dara −416.398, boşta fark ±60 (~±0,15 g), 264 g ile fark ≈ 110.600–110.700 (kararlı), kaldırınca ~0'a dönüyor. Yön doğru, `TERS = True` aynen kalıyor.
 - **Kalibrasyon:** KATSAYI = 418,46 (`~/tarti_katsayi.txt`). Canlı ölçüm 263,8–264,2 g, boşta 0,0–0,3 g.
+- `besleme.py` Pi'ye kopyalandı (`~/Downloads/deneme/besleme.py`), ilk otomatik besleme yapıldı: hedef 20 g, sonuç **33,6 g**. Akış çok hızlı (~0,3 sn'de ~15 g) ve kapak açılırken 0,6 sn tartıya bakılmıyordu → hedefi aştı.
+- Doldurma **darbeli** yapıldı: kapak `DOZ_SN` (0,2 sn) açılıp kapanıyor, mama oturunca tartılıyor, hedefe kadar tekrar. Hazne boş: art arda 3 dozda artış yoksa. Güvenlik: en fazla 25 doz. Simülasyonda 20–60 g/sn akışlarda sonuç 20,0–22,5 g; hazne boş ve kap kaldırılma senaryoları da doğru durdu.
 
 ## 2026-12-14
 - Kırmızı E+ kablosu yeniden lehimlendi. Kodlar Pi'de `~/Downloads/deneme/` klasöründe (`deneme.py`, `ayar.py`, `aci.py`).
