@@ -2,6 +2,11 @@
 
 Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 
+## 2026-12-15
+- Yeni 5 kg load cell eski HX711'e lehimlendi (kırmızı E+, siyah E−, beyaz A+, yeşil A−).
+- `deneme.py`: dara −416.398, boşta fark ±60 (~±0,15 g), 264 g ile fark ≈ 110.600–110.700 (kararlı), kaldırınca ~0'a dönüyor. Yön doğru, `TERS = True` aynen kalıyor.
+- **Kalibrasyon:** KATSAYI = 418,46 (`~/tarti_katsayi.txt`). Canlı ölçüm 263,8–264,2 g, boşta 0,0–0,3 g.
+
 ## 2026-12-14
 - Kırmızı E+ kablosu yeniden lehimlendi. Kodlar Pi'de `~/Downloads/deneme/` klasöründe (`deneme.py`, `ayar.py`, `aci.py`).
 - `deneme.py` testi: dara −395.704 (9 Aralık ile aynı), boşta fark ±100, 264 g ile fark ≈ 104.400 (±100, kararlı), kaldırınca ~−200'e dönüyor (~0,5 g).
@@ -49,7 +54,7 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Mekanik yerleşim kararlaştırıldı (hazne, boru, kapak plakası, tartı konumu) — bkz. proje-notlari.md.
 
 ## Sıradaki adımlar
-1. Yeni load cell'i eski HX711'e lehimlet → `deneme.py` (işaret, `TERS`) → `ayar.py` ile yeni katsayı → kabloyu gevşek halkayla sabitle.
+1. ~~Yeni load cell + kalibrasyon~~ ✓ — kabloyu gevşek halkayla sabitle, HX711'i kutuya bantla.
 3. Gerçek mamayla `aci.py` testi: sızıntı, kapak sarkması, akış, sıkışma.
 4. `besleme.py`'yi Pi'ye aktar, ilk tam deneme, `PAY` ayarı, 3–4 deneme sonucu tablo.
 5. (15 Aralık) Video, Pi'yi telefon hotspot'una bağlama, sunum hazırlığı.
