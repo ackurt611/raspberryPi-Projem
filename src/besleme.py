@@ -55,7 +55,7 @@ AKIS_TEST_SN = 2.0
 
 SERVO_PIN = 18
 KAPALI = 90
-ACIK = 0
+ACIK = 60             # yari acik: mama daha yavas akar, az sacar (tam acik = 0)
 
 DT = 5                 # HX711 DT  -> GPIO5 (pin 29)
 SCK = 6                # HX711 SCK -> GPIO6 (pin 31)

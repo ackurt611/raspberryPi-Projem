@@ -12,6 +12,8 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Mama etrafa saçılıyor. Kapak artık 0,4 sn'de adım adım kapanıyor (`YAVAS_KAPANMA_SN`); mekanik öneri: kabın arka yarısına karton yaka, kapak altına pet şişe huni, alta tepsi.
 - Yavaş kapanmayla tek dozda 26,3 g düştü ama saçılma azaldı. `DOZ_SN` 0,05 / `YAVAS_KAPANMA_SN` 0,3 ile 4 dozda 26,8 g ve saçılma arttı → her açılıp kapanma mamayı savuruyor.
 - **Tek seferde doldurma** (`DOLDURMA = "tek"`, varsayılan): kapak bir kez açılır, tartı ~0,1 sn'de bir okunur, hedefe `KAPAT_PAYI` (10 g) kala yavaşça kapanır. Eksik kalırsa en fazla 2 kısa doz. Ekranda "sonradan düşen" miktar yazıyor, `KAPAT_PAYI` buna göre ayarlanacak. Darbeli mod `DOLDURMA = "darbeli"` ile hâlâ seçilebilir.
+- Pi'de tek seferde doldurma: kapak açılır açılmaz ilk okumada 24 g → sonuç 25,3 g. Sebep: borunun içinde ve kapağın üstünde biriken mama açılınca hep birden düşüyor (kapanma gecikmesi sadece 1,3 g). Kapandıktan 1 dk sonra 28,4 g → kapalıyken sızıntı şüphesi (mama taneleri kapak-boru aralığından küçük olabilir; iri mama ya da boru ağzına köpük bant önerildi).
+- `aci.py` ile açı denemesi: **60°'de mama düzgün akıyor** → `ACIK = 60` (yarı açık, daha yavaş akış, az saçılma). Başlangıçta servo titriyor: kapak desteğe dayanıyor olabilir, `KAPALI` 85 denenecek.
 
 ## 2026-12-14
 - Kırmızı E+ kablosu yeniden lehimlendi. Kodlar Pi'de `~/Downloads/deneme/` klasöründe (`deneme.py`, `ayar.py`, `aci.py`).
@@ -60,7 +62,9 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Mekanik yerleşim kararlaştırıldı (hazne, boru, kapak plakası, tartı konumu) — bkz. proje-notlari.md.
 
 ## Sıradaki adımlar
-1. ~~Yeni load cell + kalibrasyon~~ ✓ — kabloyu gevşek halkayla sabitle, HX711'i kutuya bantla.
+1. ~~Yeni load cell + kalibrasyon~~ ✓ ~~Kablo sabitleme~~ ✓
+2. `ACIK = 60` ile 3 deneme (son gram, sızıntı, saçılma); gerekirse `KAPALI = 85`, `KAPAT_PAYI` ayarı.
+2b. Hocanın sunum istekleri.
 3. Gerçek mamayla `aci.py` testi: sızıntı, kapak sarkması, akış, sıkışma.
 4. `besleme.py`'yi Pi'ye aktar, ilk tam deneme, `PAY` ayarı, 3–4 deneme sonucu tablo.
 5. (15 Aralık) Video, Pi'yi telefon hotspot'una bağlama, sunum hazırlığı.
