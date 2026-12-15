@@ -3,6 +3,7 @@
 Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 
 ## 2026-12-15
+- **Otomatik başlatma:** `besleme.py --oto` Enter beklemeden son elle alınan darayı (`~/tarti_dara.txt`) kullanıyor; elle çalıştırınca dara bu dosyaya kaydediliyor. Pi açılınca kullanıcı crontab'ındaki `@reboot` satırı (60 sn bekleyip saat eşitlensin diye) programı başlatıyor, çıktı `~/besleme_cikti.log`'da (sudo gerekmiyor). `pkill` ile durdurulunca da kapak kapanıyor (SIGTERM).
 - Demo videosu çekildi (boş kap → saatli kontrol → otomatik doldurma), iki parça CapCut'ta birleştirildi. Sunumdan önce en fazla 3 dakikaya kısaltılacak.
 - Canlı sunum akışı hazırlandı (`docs/sunum-akisi.md`): giriş, parçalar, canlı tek doldurma (`BASLARKEN_KONTROL`), video, zorluklar, kapanış; B planı ve soru-cevap notları dahil.
 - Yeni 5 kg load cell eski HX711'e lehimlendi (kırmızı E+, siyah E−, beyaz A+, yeşil A−).

@@ -6,7 +6,7 @@ Hocanın kuralları: kamera ve mikrofon açık, en fazla 7 dakika, ürünler kam
 - [ ] Cihaz masada, bilgisayar kamerasının tam karşısında; Pi, HX711, servo ve kap kadrajda görünüyor.
 - [ ] Hazneye az mama kondu, mama kabı boş ve tartının yanında.
 - [ ] Pi açık, saati doğru; connect.raspberrypi.com'da terminal açık.
-- [ ] Eski programlar kapalı: `pkill -f besleme.py; pkill -f aci.py`
+- [ ] Pi açılınca arka planda başlayan program durduruldu: `pkill -f besleme.py; pkill -f aci.py`
 - [ ] Demo saati silindi: `sed -i 's/^BESLEME_SAATLERI = .*/BESLEME_SAATLERI = ["08:00", "17:00", "00:00"]/' ~/Downloads/deneme/besleme.py`
 - [ ] Terminalde `cd ~/Downloads/deneme && python3 besleme.py` yazılı, **Enter'a basılmadı**.
 - [ ] Video (en fazla 3 dk) bir oynatıcıda açık, başta duraklatılmış.
@@ -39,7 +39,7 @@ Canlı gösterim videodan **önce** çünkü canlıda bir aksilik olursa video s
 > Bu servo motor; borunun ağzındaki kapağı açıp kapatıyor. Mama üstteki haznede duruyor, borudan inip kaba düşüyor.
 
 ### 3. Nasıl çalışıyor + canlı çalıştırma (1 dk 15 sn), kamera cihazda
-> Sistem sabah 8, akşam 5 ve gece 12'de kabı tartıyor. Kapta 15 gramdan az mama varsa kapağı açıyor, 20 grama yaklaşınca kapatıyor. Kap kaldırılırsa ya da hazne boşsa mama dökmüyor, uyarı veriyor. Şimdi canlı çalıştırıyorum.
+> Pi'yi prize takınca program kendiliğinden başlıyor; elektrik gidip gelse bile devam ediyor. Sistem sabah 8, akşam 5 ve gece 12'de kabı tartıyor. Kapta 15 gramdan az mama varsa kapağı açıyor, 20 grama yaklaşınca kapatıyor. Kap kaldırılırsa ya da hazne boşsa mama dökmüyor, uyarı veriyor. Şimdi canlı çalıştırıyorum.
 
 1. **Enter**'a bas → boş kabı tartının ortasına koy → **Enter**.
    > Önce boş kabı tartıp sıfırlıyor.
@@ -65,7 +65,7 @@ Ekranı **bilgisayar sesiyle** paylaş, videoyu tam ekran oynat, bitene kadar ko
 Süre kalırsa: huninin ağzı dar olduğu için mamanın tıkandığını, ağzını kesip genişlettiğini ekle.
 
 ### 6. Kapanış (30 sn), kamera yüzünde
-> İleride Pi açılınca programın kendiliğinden başlamasını ve hazneye mama seviyesini ölçen bir sensör eklemeyi düşünüyorum. Dinlediğiniz için teşekkür ederim, sorularınız varsa cevaplayabilirim.
+> İleride hazneye mama seviyesini ölçen bir sensör ve mamanın kaba saçılmadan inmesi için eğimli bir oluk eklemeyi düşünüyorum. Dinlediğiniz için teşekkür ederim, sorularınız varsa cevaplayabilirim.
 
 ## Soru gelirse
 | Soru | Kısa cevap |

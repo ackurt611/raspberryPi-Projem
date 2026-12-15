@@ -7,7 +7,10 @@ MOD = "saatli" (asil mod):
   kez acilir, tarti surekli izlenir, hedefe KAPAT_PAYI kala yavasca kapanir; eksik
   kalirsa en fazla MAX_EK_DOZ kisa dozla tamamlanir. DOLDURMA = "darbeli": kapak
   DOZ_SN kadar acilip kapanir, mama oturunca tartilir, hedefe kadar tekrarlanir.
-  Baslarken BOS kap tartiya konup dara alinir; program acik kaldigi surece calisir.
+  Baslarken BOS kap tartiya konup dara alinir (~/tarti_dara.txt'ye kaydedilir);
+  program acik kaldigi surece calisir.
+  "python3 besleme.py --oto": Enter beklemez, kayitli darayi kullanir. Pi acilinca
+  crontab'daki @reboot satiri bunu calistirir, cikti ~/besleme_cikti.log'a yazilir.
 MOD = "sure" (yedek, tarti bozuksa):
   Ayni saatlerde kapak VARSAYILAN_GRAM / SANIYEDE_GRAM saniye acik kalir.
 MOD = "akis_testi":
@@ -17,7 +20,9 @@ Durdurmak icin Ctrl+C. Kapak acik kalirsa aci.py ile 90 yaz.
 """
 import datetime
 import os
+import signal
 import statistics
+import sys
 import time
 
 import lgpio
@@ -62,6 +67,8 @@ SCK = 6                # HX711 SCK -> GPIO6 (pin 31)
 TERS = True            # yuk konunca ham deger eksi yonde geliyor
 KATSAYI_DOSYASI = os.path.expanduser("~/tarti_katsayi.txt")
 GUNLUK = os.path.expanduser("~/besleme_gunlugu.csv")
+DARA_DOSYASI = os.path.expanduser("~/tarti_dara.txt")  # bos kabin ham degeri
+OTOMATIK = "--oto" in sys.argv  # Pi acilinca kendiliginden baslatildiysa
 # -----------------------------------------
 
 servo = AngularServo(SERVO_PIN, min_angle=0, max_angle=180,
@@ -256,11 +263,23 @@ def tarti_kontrol_hazirla():
     if katsayi is None:
         raise SystemExit("Gecerli tarti katsayisi yok: once ayar.py ile kalibrasyon yap.\n"
                          "Tarti bozuksa MOD = \"sure\" yap.")
-    input("BOS mama kabini tartinin ortasina koy, sonra Enter'a bas...")
-    print("Dara aliniyor, dokunma...")
-    dara = ortalama_oku(30)
-    if dara is None:
-        raise SystemExit("HX711'den veri gelmiyor: baglantilari kontrol et.")
+    if OTOMATIK:
+        # Pi acilinca kimse Enter'a basamaz: son elle alinan dara kullanilir.
+        try:
+            with open(DARA_DOSYASI) as f:
+                dara = float(f.read().strip())
+        except (OSError, ValueError):
+            raise SystemExit("Kayitli dara yok: besleme.py'yi bir kez elle calistir (bos kapla).")
+        print(f"[{datetime.datetime.now():%d.%m %H:%M}] Otomatik basladi, kayitli dara kullaniliyor.")
+    else:
+        input("BOS mama kabini tartinin ortasina koy, sonra Enter'a bas...")
+        print("Dara aliniyor, dokunma...")
+        dara = ortalama_oku(30)
+        if dara is None:
+            raise SystemExit("HX711'den veri gelmiyor: baglantilari kontrol et.")
+        with open(DARA_DOSYASI, "w") as f:
+            f.write(f"{dara}\n")
+        print("Dara kaydedildi (Pi acilinca otomatik baslatma bunu kullanir).")
 
     def gram_oku(adet=10):
         d = ortalama_oku(adet)
@@ -366,6 +385,12 @@ def akis_testi():
     print("Dokulen mamayi mutfak tartisinda tart.")
     print(f"SANIYEDE_GRAM = tartilan gram / {AKIS_TEST_SN:.0f}  -> koddaki degeri guncelle.")
 
+
+def _durdur(*_):
+    raise KeyboardInterrupt  # pkill ile durdurulunca da kapak kapansin
+
+
+signal.signal(signal.SIGTERM, _durdur)
 
 try:
     kapat()
