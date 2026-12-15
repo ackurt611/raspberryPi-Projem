@@ -35,27 +35,34 @@ Canlı gösterim videodan **önce** çünkü canlıda bir aksilik olursa video s
 - Hedef: en fazla 3 dakika (2,5 dk daha rahat).
 
 ### 1. Giriş (30 sn), kamera yüzünde
-> Merhaba hocam. Projem Raspberry Pi ile otomatik kedi mama kabı. Kedi evde yalnızken sistem günde üç kez kaptaki mamayı tartıyor; mama azaldıysa kabı kendisi dolduruyor.
+> Merhaba hocam. Projem Raspberry Pi ile otomatik kedi mama kabı. Kedi evde yalnızken sistem günde üç kez kaptaki mamayı tartıyor; mama azaldıysa kabı kendisi dolduruyor. Önce parçaları canlı göstereyim.
 
-### 2. Parçalar (1 dk), kamera cihazda; her parçayı parmağınla göster
-> Bu Raspberry Pi 3B+. Küçük bir bilgisayar; yazdığım Python kodu burada çalışıyor ve diğer parçaları yönetiyor.
->
-> Kabın altında load cell var, yani ağırlık sensörü. Üstüne ağırlık binince çok küçük bir sinyal üretiyor.
->
-> Bu küçük kart HX711. Load cell'in sinyali çok zayıf olduğu için onu güçlendirip Pi'nin anlayacağı sayıya çeviriyor. Böylece kaptaki mamayı gram olarak ölçebiliyorum.
->
-> Bu servo motor; borunun ağzındaki kapağı açıp kapatıyor. Mama üstteki haznede duruyor, borudan inip kaba düşüyor.
+Kamerayı cihaza çevir. Önce 2–3 sn cihazın tamamı görünsün.
 
-### 3. Nasıl çalışıyor + canlı çalıştırma (1 dk 15 sn), kamera cihazda
+### 2. Parçalar (1 dk), mamanın yolu boyunca yukarıdan aşağı
+Her parçayı parmağınla göster, 3–4 sn kamerada tut, sonra konuş. HX711 küçük: kamerayı ona yaklaştır.
+
+| Göster | Söyle |
+|---|---|
+| Hazne + boru | Mama üstteki bu haznede duruyor, borudan aşağı iniyor. |
+| Servo + kapak | Bu servo motor. Borunun ağzındaki kapağı açıp kapatıyor; mamanın musluğu gibi. |
+| Kap + altındaki tartı | Kap bu tartının üstünde duruyor. Tartının içinde load cell var, yani ağırlık sensörü. Üstüne ağırlık binince çok küçük bir sinyal üretiyor. |
+| HX711 (küçük kart) | Bu HX711. Load cell'in sinyali çok zayıf; HX711 onu güçlendirip Pi'nin anlayacağı sayıya çeviriyor. Böylece mamayı gram olarak ölçebiliyorum. |
+| Raspberry Pi + kablolar | Bu da Raspberry Pi 3B+, küçük bir bilgisayar. Yazdığım Python kodu burada çalışıyor; tartıyı okuyor, servoya ne zaman açılacağını söylüyor. Servo ve HX711 bu pinlere bağlı. |
+
+### 3. Nasıl çalışıyor + canlı çalıştırma (1 dk 15 sn), kamera kapta ve borunun ağzında
 > Sistem sabah 8, akşam 5 ve gece 12'de kabı tartıyor. Kapta 15 gramdan az mama varsa kapağı açıyor, 20 grama yaklaşınca kapatıyor. Kap kaldırılırsa ya da hazne boşsa mama dökmüyor, uyarı veriyor. Normalde Pi açılınca program kendisi başlıyor, elektrik gidip gelse bile devam ediyor; size göstermek için şimdi elle başlatıyorum.
 
-1. **Enter**'a bas → boş kabı tartının ortasına koy → **Enter**.
-   > Önce boş kabı tartıp sıfırlıyor.
-2. Kapak açılır, mama akar.
-   > Kap boş olduğu için kapağı açtı. Tartı sürekli ölçüyor, hedefe yaklaşınca kapatacak.
-3. Kapak kapanınca terminaldeki gramı oku.
-   > Kapta şu an … gram var. Sistem şimdi bir sonraki kontrol saatini bekliyor.
-4. **Ctrl+C** ile durdur (kapak kapalı kalır).
+| Yap | Söyle |
+|---|---|
+| Terminalde **Enter** | (Program boş kabı istiyor.) |
+| Boş kabı tartının ortasına koy, kabı göster, **Enter** | Önce boş kabı tartıp sıfırlıyor, buna dara deniyor. |
+| **Masaya dokunma**, kapak açılır | Kap boş olduğu için kapağı açtı. Tartı saniyede birkaç kez ölçüyor. |
+| Kapak kapanır | Hedefe yaklaşınca kapağı yavaşça kapattı. |
+| Ekrandaki gramı oku, dolu kabı kameraya göster | Kapta … gram var. Hedef 20 gramdı. |
+| **Ctrl+C** | Program şimdi bir sonraki kontrol saatini bekliyordu, durduruyorum. |
+
+Dara alınırken ve mama akarken masaya dokunma, yaslanma: tartı bunu da ölçer.
 
 **B planı:** mama akmazsa, servo takılırsa ya da hata çıkarsa uğraşma. Ctrl+C'ye bas ve
 > Canlıda bir aksilik oldu, ama sistemin çalıştığını şimdi videoda göstereceğim.
