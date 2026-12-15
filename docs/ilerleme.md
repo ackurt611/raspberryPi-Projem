@@ -10,6 +10,8 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Doldurma **darbeli** yapıldı: kapak `DOZ_SN` (0,2 sn) açılıp kapanıyor, mama oturunca tartılıyor, hedefe kadar tekrar. Hazne boş: art arda 3 dozda artış yoksa. Güvenlik: en fazla 25 doz. Simülasyonda 20–60 g/sn akışlarda sonuç 20,0–22,5 g; hazne boş ve kap kaldırılma senaryoları da doğru durdu.
 - Mekanik destek eklendi, hazneye 100–150 g mama konuldu. Darbeli doldurma Pi'de: 12 dozda **19,0 g** (hedef 20 g). Dozlar düzensiz (0–5 g), arada artmayan dozlar var → `BOS_DOZ` 3'ten 5'e çıkarıldı (yanlış "hazne boş" uyarısı olmasın).
 - Mama etrafa saçılıyor. Kapak artık 0,4 sn'de adım adım kapanıyor (`YAVAS_KAPANMA_SN`); mekanik öneri: kabın arka yarısına karton yaka, kapak altına pet şişe huni, alta tepsi.
+- Yavaş kapanmayla tek dozda 26,3 g düştü ama saçılma azaldı. `DOZ_SN` 0,05 / `YAVAS_KAPANMA_SN` 0,3 ile 4 dozda 26,8 g ve saçılma arttı → her açılıp kapanma mamayı savuruyor.
+- **Tek seferde doldurma** (`DOLDURMA = "tek"`, varsayılan): kapak bir kez açılır, tartı ~0,1 sn'de bir okunur, hedefe `KAPAT_PAYI` (10 g) kala yavaşça kapanır. Eksik kalırsa en fazla 2 kısa doz. Ekranda "sonradan düşen" miktar yazıyor, `KAPAT_PAYI` buna göre ayarlanacak. Darbeli mod `DOLDURMA = "darbeli"` ile hâlâ seçilebilir.
 
 ## 2026-12-14
 - Kırmızı E+ kablosu yeniden lehimlendi. Kodlar Pi'de `~/Downloads/deneme/` klasöründe (`deneme.py`, `ayar.py`, `aci.py`).
