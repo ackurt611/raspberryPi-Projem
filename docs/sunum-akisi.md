@@ -6,7 +6,7 @@ Hocanın kuralları: kamera ve mikrofon açık, en fazla 7 dakika, ürünler kam
 - [ ] Cihaz masada, bilgisayar kamerasının tam karşısında; Pi, HX711, servo ve kap kadrajda görünüyor.
 - [ ] Hazneye az mama kondu, mama kabı boş ve tartının yanında.
 - [ ] Pi açık, saati doğru; connect.raspberrypi.com'da terminal açık.
-- [ ] Pi açılınca arka planda başlayan program durduruldu: `pkill -f besleme.py; pkill -f aci.py`
+- [ ] Açık kalmış program yok: `pkill -f besleme.py; pkill -f aci.py`
 - [ ] Demo saati silindi: `sed -i 's/^BESLEME_SAATLERI = .*/BESLEME_SAATLERI = ["08:00", "17:00", "00:00"]/' ~/Downloads/deneme/besleme.py`
 - [ ] Terminalde `cd ~/Downloads/deneme && python3 besleme.py` yazılı, **Enter'a basılmadı**.
 - [ ] Kısaltılmış video (donanım tanıtımı ve başlatma kesilmiş, en fazla 3 dk) bir oynatıcıda açık, başta duraklatılmış.
@@ -51,7 +51,7 @@ Her parçayı parmağınla göster, 3–4 sn kamerada tut, sonra konuş. HX711 k
 | Raspberry Pi + kablolar | Bu da Raspberry Pi 3B+, küçük bir bilgisayar. Yazdığım Python kodu burada çalışıyor; tartıyı okuyor, servoya ne zaman açılacağını söylüyor. Servo ve HX711 bu pinlere bağlı. |
 
 ### 3. Nasıl çalışıyor + canlı çalıştırma (1 dk 15 sn), kamera kapta ve borunun ağzında
-> Sistem sabah 8, akşam 5 ve gece 12'de kabı tartıyor. Kapta 15 gramdan az mama varsa kapağı açıyor, 20 grama yaklaşınca kapatıyor. Kap kaldırılırsa ya da hazne boşsa mama dökmüyor, uyarı veriyor. Normalde Pi açılınca program kendisi başlıyor, elektrik gidip gelse bile devam ediyor; size göstermek için şimdi elle başlatıyorum.
+> Sistem sabah 8, akşam 5 ve gece 12'de kabı tartıyor. Kapta 15 gramdan az mama varsa kapağı açıyor, 20 grama yaklaşınca kapatıyor. Kap kaldırılırsa ya da hazne boşsa mama dökmüyor, uyarı veriyor. Şimdi programı başlatıyorum.
 
 | Yap | Söyle |
 |---|---|
@@ -80,7 +80,7 @@ Ekranı **bilgisayar sesiyle** paylaş, videoyu tam ekran oynat, bitene kadar ko
 Süre kalırsa: huninin ağzı dar olduğu için mamanın tıkandığını, ağzını kesip genişlettiğini ekle.
 
 ### 6. Kapanış (30 sn), kamera yüzünde
-> İleride hazneye mama seviyesini ölçen bir sensör ve mamanın kaba saçılmadan inmesi için eğimli bir oluk eklemeyi düşünüyorum. Dinlediğiniz için teşekkür ederim, sorularınız varsa cevaplayabilirim.
+> İleride Pi açılınca programın kendiliğinden başlamasını, hazneye mama seviyesini ölçen bir sensör ve mamanın saçılmadan inmesi için eğimli bir oluk eklemeyi düşünüyorum. Dinlediğiniz için teşekkür ederim, sorularınız varsa cevaplayabilirim.
 
 ## Soru gelirse
 | Soru | Kısa cevap |

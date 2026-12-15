@@ -45,7 +45,7 @@ Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [d
 - [x] Ana kod: saatli besleme (`src/besleme.py`; ilk Pi denemesi 15 Aralık, darbeli doldurmaya geçildi)
 - [x] Demo videosu (15 Aralık, CapCut'ta birleştirildi)
 - [x] Sunum akışı (`docs/sunum-akisi.md`)
-- [x] Pi açılınca otomatik başlatma (`besleme.py --oto` + crontab `@reboot`)
+- [ ] Pi açılınca otomatik başlatma (kod hazır: `besleme.py --oto` + crontab `@reboot`; Pi'ye sunumdan sonra kurulacak)
 - [ ] Canlı sunum (16 Aralık)
 
 ## Klasörler
