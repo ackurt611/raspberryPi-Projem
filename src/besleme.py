@@ -34,9 +34,10 @@ KAP_YOK_ESIGI = -15    # bundan dusuk okuma = kap tartidan kaldirilmis, dokme!
 GECIKME_DK = 60        # kontrol yapilamazsa (kap yok vb.) kac dakika tekrar denensin
 
 DOZ_SN = 0.2           # her dozda kapak kac sn acik kalsin (doz cok buyukse azalt)
+YAVAS_KAPANMA_SN = 0.4  # kapak bu surede adim adim kapanir (mamayi savurmasin)
 OTURMA_SN = 1.0        # dozdan sonra mamanin dusup tartinin durmasi icin bekleme
 MAX_DOZ = 25           # en fazla kac doz (guvenlik)
-BOS_DOZ = 3            # art arda bu kadar dozda mama artmazsa hazne bos say
+BOS_DOZ = 5            # art arda bu kadar dozda mama artmazsa hazne bos say
 DOZ_ESIGI = 0.5        # artis sayilacak en az gram
 MAX_SURE = 20          # sure modu: kapak en fazla kac saniye acik kalsin
 
@@ -125,7 +126,10 @@ def doz_ver():
         servo.angle = ACIK
         time.sleep(DOZ_SN)
     finally:
-        servo_git(KAPALI, 0.4)
+        for a in range(ACIK, KAPALI + 1, 10):  # yavas kapan
+            servo.angle = a
+            time.sleep(YAVAS_KAPANMA_SN / 10)
+        servo_git(KAPALI, 0.3)
 
 
 def doldur(gram_oku, once):

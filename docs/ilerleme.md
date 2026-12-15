@@ -8,6 +8,8 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - **Kalibrasyon:** KATSAYI = 418,46 (`~/tarti_katsayi.txt`). Canlı ölçüm 263,8–264,2 g, boşta 0,0–0,3 g.
 - `besleme.py` Pi'ye kopyalandı (`~/Downloads/deneme/besleme.py`), ilk otomatik besleme yapıldı: hedef 20 g, sonuç **33,6 g**. Akış çok hızlı (~0,3 sn'de ~15 g) ve kapak açılırken 0,6 sn tartıya bakılmıyordu → hedefi aştı.
 - Doldurma **darbeli** yapıldı: kapak `DOZ_SN` (0,2 sn) açılıp kapanıyor, mama oturunca tartılıyor, hedefe kadar tekrar. Hazne boş: art arda 3 dozda artış yoksa. Güvenlik: en fazla 25 doz. Simülasyonda 20–60 g/sn akışlarda sonuç 20,0–22,5 g; hazne boş ve kap kaldırılma senaryoları da doğru durdu.
+- Mekanik destek eklendi, hazneye 100–150 g mama konuldu. Darbeli doldurma Pi'de: 12 dozda **19,0 g** (hedef 20 g). Dozlar düzensiz (0–5 g), arada artmayan dozlar var → `BOS_DOZ` 3'ten 5'e çıkarıldı (yanlış "hazne boş" uyarısı olmasın).
+- Mama etrafa saçılıyor. Kapak artık 0,4 sn'de adım adım kapanıyor (`YAVAS_KAPANMA_SN`); mekanik öneri: kabın arka yarısına karton yaka, kapak altına pet şişe huni, alta tepsi.
 
 ## 2026-12-14
 - Kırmızı E+ kablosu yeniden lehimlendi. Kodlar Pi'de `~/Downloads/deneme/` klasöründe (`deneme.py`, `ayar.py`, `aci.py`).
