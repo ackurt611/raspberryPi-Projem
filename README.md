@@ -41,7 +41,7 @@ Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [d
 - [x] Servo ve kapak montajı (kapalı 90°, açık 0° doğrulandı)
 - [x] Hazne ve boru (ağız ayarlandı)
 - [ ] Pi + HX711'in arka panele montajı
-- [x] Kalibrasyon (katsayı 395,70)
+- [ ] Yeni load cell (5 kg) takılması ve yeniden kalibrasyon (eski load cell'in kablosu koptu, 14 Aralık)
 - [x] Ana kod: saatli besleme (`src/besleme.py`; Pi'de denenecek)
 
 ## Klasörler

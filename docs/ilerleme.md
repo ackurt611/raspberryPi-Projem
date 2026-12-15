@@ -8,6 +8,10 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - **Kalibrasyon tamam:** boş kap (~320 g) tartıdayken 264 g ile KATSAYI = 395,70 (`~/tarti_katsayi.txt`). Canlı ölçüm 264,0–264,2 g.
 - Huni sıkışması: protein hunisinin dişli boynu (~2 cm) mamayı tıkıyordu → huni sökülüp ağzı ~4,5–5 cm olacak şekilde kesildi. Raf deliğinden kapağa kadar boru (zımpara halkası, düz yüzü içte) ve ağzı kapatacak ~7×7 cm plaka yapılacak.
 - `besleme.py`: kontrol saatleri 08:00, 17:00, 00:00; kapta 15 g'dan az varsa 20 g'a tamamlanır (günde en fazla ~60 g).
+- Kap kediler için öne kaydırıldı (mama kabın arka kısmına düşüyor), kutu + tartı yükseltildi.
+- Kutu kaydırılırken load cell yine sinyal vermez oldu: `deneme.py` ham ≈ −2.520 sabit (13 Aralık'taki arızanın aynısı). Kırmızı E+ tamirciye tekrar lehimletildi, sonuç değişmedi; bu sırada beyaz kablo da koptu. Yanlış katsayı (0,04) `~/tarti_katsayi.txt`'ye yazıldı, yeni kalibrasyonla düzelecek.
+- Pi pini voltaj dedektörü olarak kullanıldı (GPIO17 pull-down, SCK low tutularak): HX711 E+ yuvasında voltaj VAR → **kart sağlam, arıza eski load cell'in kablosunda.**
+- Yeni 5 kg load cell + HX711 seti alındı. Yeni load cell akrilikler arasına doğru yönde (ok aşağı) takılı → `TERS` yeniden kontrol edilecek. Pinleri lehimli, sağlam olduğu bilinen **eski HX711** kullanılacak; yenisi yedek. Lehim: kırmızı E+, siyah E−, beyaz A+, yeşil A− (karttaki yazılara göre) + sıcak silikon.
 - Thonny bir ara görünmez kaldı ("Delegated to an existing Thonny instance"); çözüm `pkill -f thonny` ya da kodları terminalden `python3 ~/Downloads/deneme/...` ile çalıştırmak.
 
 ## 2026-12-13
@@ -45,7 +49,7 @@ Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 - Mekanik yerleşim kararlaştırıldı (hazne, boru, kapak plakası, tartı konumu) — bkz. proje-notlari.md.
 
 ## Sıradaki adımlar
-1. ~~Lehim~~ ✓ ~~Kalibrasyon~~ ✓ — tekrar/sallama testi ve ikinci cisimle doğrulama, sonra kabloları sabitle.
+1. Yeni load cell'i eski HX711'e lehimlet → `deneme.py` (işaret, `TERS`) → `ayar.py` ile yeni katsayı → kabloyu gevşek halkayla sabitle.
 3. Gerçek mamayla `aci.py` testi: sızıntı, kapak sarkması, akış, sıkışma.
 4. `besleme.py`'yi Pi'ye aktar, ilk tam deneme, `PAY` ayarı, 3–4 deneme sonucu tablo.
 5. (15 Aralık) Video, Pi'yi telefon hotspot'una bağlama, sunum hazırlığı.
