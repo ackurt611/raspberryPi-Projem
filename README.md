@@ -43,6 +43,9 @@ Ayrıntılı ilerleme: [docs/ilerleme.md](docs/ilerleme.md) · Teknik notlar: [d
 - [ ] Pi + HX711'in arka panele montajı
 - [x] Yeni load cell (5 kg) ve yeniden kalibrasyon (katsayı 418,46; 15 Aralık)
 - [x] Ana kod: saatli besleme (`src/besleme.py`; ilk Pi denemesi 15 Aralık, darbeli doldurmaya geçildi)
+- [x] Demo videosu (15 Aralık, CapCut'ta birleştirildi)
+- [x] Sunum akışı (`docs/sunum-akisi.md`)
+- [ ] Canlı sunum (16 Aralık)
 
 ## Klasörler
 - `src/` — Pi'de çalışan Python kodları

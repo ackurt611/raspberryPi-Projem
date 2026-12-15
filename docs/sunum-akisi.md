@@ -1,0 +1,79 @@
+# Canlı Sunum Akışı — 16 Aralık (7 dakika)
+
+Hocanın kuralları: kamera ve mikrofon açık, en fazla 7 dakika, ürünler kamerada canlı gösterilecek, çalışma videosu ekran paylaşımıyla oynatılacak.
+
+## Ders öncesi hazırlık (sıra gelmeden ~10 dk önce)
+- [ ] Cihaz masada, bilgisayar kamerasının tam karşısında; Pi, HX711, servo ve kap kadrajda görünüyor.
+- [ ] Hazneye az mama kondu, mama kabı boş ve tartının yanında.
+- [ ] Pi açık, saati doğru; connect.raspberrypi.com'da terminal açık.
+- [ ] Eski programlar kapalı: `pkill -f besleme.py; pkill -f aci.py`
+- [ ] Demo saati silindi: `sed -i 's/^BESLEME_SAATLERI = .*/BESLEME_SAATLERI = ["08:00", "17:00", "00:00"]/' ~/Downloads/deneme/besleme.py`
+- [ ] Terminalde `cd ~/Downloads/deneme && python3 besleme.py` yazılı, **Enter'a basılmadı**.
+- [ ] Video (en fazla 3 dk) bir oynatıcıda açık, başta duraklatılmış.
+- [ ] Ekran paylaşımında "bilgisayar sesini paylaş" seçeneği denendi.
+- [ ] Bu not ekranın yanında ya da kâğıtta.
+
+## Akış
+
+| Süre | Bölüm | Ekranda ne var | Ne yapıyorsun |
+|---|---|---|---|
+| 0:00–0:30 | 1. Giriş | Kamera, yüzün | Kendini ve projeyi tanıt |
+| 0:30–1:30 | 2. Parçalar | Kamera, cihaz | Parçaları sırayla göster |
+| 1:30–2:45 | 3. Nasıl çalışıyor + canlı | Kamera, cihaz | Enter'a bas, bir doldurma göster |
+| 2:45–5:45 | 4. Video | Ekran paylaşımı | Videoyu oynat, sus |
+| 5:45–6:30 | 5. Zorluklar | Kamera, yüzün | Paylaşımı durdur, iki sorunu anlat |
+| 6:30–7:00 | 6. Kapanış | Kamera, yüzün | Gelecek planı, teşekkür |
+
+Canlı gösterim videodan **önce** çünkü canlıda bir aksilik olursa video sistemin çalıştığını zaten kanıtlıyor.
+
+### 1. Giriş (30 sn), kamera yüzünde
+> Merhaba hocam. Projem Raspberry Pi ile otomatik kedi mama kabı. Kedi evde yalnızken sistem günde üç kez kaptaki mamayı tartıyor; mama azaldıysa kabı kendisi dolduruyor.
+
+### 2. Parçalar (1 dk), kamera cihazda; her parçayı parmağınla göster
+> Bu Raspberry Pi 3B+. Küçük bir bilgisayar; yazdığım Python kodu burada çalışıyor ve diğer parçaları yönetiyor.
+>
+> Kabın altında load cell var, yani ağırlık sensörü. Üstüne ağırlık binince çok küçük bir sinyal üretiyor.
+>
+> Bu küçük kart HX711. Load cell'in sinyali çok zayıf olduğu için onu güçlendirip Pi'nin anlayacağı sayıya çeviriyor. Böylece kaptaki mamayı gram olarak ölçebiliyorum.
+>
+> Bu servo motor; borunun ağzındaki kapağı açıp kapatıyor. Mama üstteki haznede duruyor, borudan inip kaba düşüyor.
+
+### 3. Nasıl çalışıyor + canlı çalıştırma (1 dk 15 sn), kamera cihazda
+> Sistem sabah 8, akşam 5 ve gece 12'de kabı tartıyor. Kapta 15 gramdan az mama varsa kapağı açıyor, 20 grama yaklaşınca kapatıyor. Kap kaldırılırsa ya da hazne boşsa mama dökmüyor, uyarı veriyor. Şimdi canlı çalıştırıyorum.
+
+1. **Enter**'a bas → boş kabı tartının ortasına koy → **Enter**.
+   > Önce boş kabı tartıp sıfırlıyor.
+2. Kapak açılır, mama akar.
+   > Kap boş olduğu için kapağı açtı. Tartı sürekli ölçüyor, hedefe yaklaşınca kapatacak.
+3. Kapak kapanınca terminaldeki gramı oku.
+   > Kapta şu an … gram var. Sistem şimdi bir sonraki kontrol saatini bekliyor.
+4. **Ctrl+C** ile durdur (kapak kapalı kalır).
+
+**B planı:** mama akmazsa, servo takılırsa ya da hata çıkarsa uğraşma. Ctrl+C'ye bas ve
+> Canlıda bir aksilik oldu, ama sistemin çalıştığını şimdi videoda göstereceğim.
+
+de, videoya geç.
+
+### 4. Video (en fazla 3 dk), ekran paylaşımı
+> Şimdi sistemin saatli kontrolde kendiliğinden doldurduğu videoyu açıyorum.
+
+Ekranı **bilgisayar sesiyle** paylaş, videoyu tam ekran oynat, bitene kadar konuşma. Bitince **paylaşımı durdur**.
+
+### 5. Zorluklar (45 sn), kamera yüzünde
+> Projede iki önemli sorunla karşılaştım. Load cell'in kabloları çok inceydi ve koptu; load cell'i değiştirip lehimleri sıcak silikonla sağlamlaştırdım. İlk denemede mama çok hızlı aktı ve 20 gram yerine 33 gram döktü; kodu, tartı sürekli ölçüp hedefe yaklaşınca kapatacak şekilde değiştirdim. Kapağı da yarıya kadar açıp yavaş kapatarak mamanın etrafa saçılmasını azalttım.
+
+Süre kalırsa: huninin ağzı dar olduğu için mamanın tıkandığını, ağzını kesip genişlettiğini ekle.
+
+### 6. Kapanış (30 sn), kamera yüzünde
+> İleride Pi açılınca programın kendiliğinden başlamasını ve hazneye mama seviyesini ölçen bir sensör eklemeyi düşünüyorum. Dinlediğiniz için teşekkür ederim, sorularınız varsa cevaplayabilirim.
+
+## Soru gelirse
+| Soru | Kısa cevap |
+|---|---|
+| Kalibrasyon nedir? | Tartıyı ayarlamak: ağırlığını bildiğim 264 gramlık bir cisimle okunan sayının kaç grama denk geldiğini hesapladım. |
+| Dara nedir? | Boş kabın ağırlığını sıfır kabul etmek; program başlarken boş kabı tartıp sıfırlıyor. |
+| GPIO pinleri? | Pi'nin üstündeki bağlantı iğneleri; servo ve HX711 bunlara bağlı. |
+| Servo nasıl dönüyor? | Pi sinyal gönderiyor, sinyalin uzunluğu açıyı belirliyor: 90° kapalı, 60° açık. |
+| Neden Raspberry Pi? | İçinde saat var, saatli kontrol kolay; Python ile yazdım ve her beslemeyi bir dosyaya kaydediyor. |
+
+Bilmediğin bir şey sorulursa: "Onu tam bilmiyorum hocam, araştırıp öğreneceğim."

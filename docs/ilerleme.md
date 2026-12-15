@@ -3,6 +3,8 @@
 Her çalışma oturumundan sonra en üste yeni bir kayıt eklenir.
 
 ## 2026-12-15
+- Demo videosu çekildi (boş kap → saatli kontrol → otomatik doldurma), iki parça CapCut'ta birleştirildi. Sunumdan önce en fazla 3 dakikaya kısaltılacak.
+- Canlı sunum akışı hazırlandı (`docs/sunum-akisi.md`): giriş, parçalar, canlı tek doldurma (`BASLARKEN_KONTROL`), video, zorluklar, kapanış; B planı ve soru-cevap notları dahil.
 - Yeni 5 kg load cell eski HX711'e lehimlendi (kırmızı E+, siyah E−, beyaz A+, yeşil A−).
 - `deneme.py`: dara −416.398, boşta fark ±60 (~±0,15 g), 264 g ile fark ≈ 110.600–110.700 (kararlı), kaldırınca ~0'a dönüyor. Yön doğru, `TERS = True` aynen kalıyor.
 - **Kalibrasyon:** KATSAYI = 418,46 (`~/tarti_katsayi.txt`). Canlı ölçüm 263,8–264,2 g, boşta 0,0–0,3 g.
