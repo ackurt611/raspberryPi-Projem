@@ -86,6 +86,7 @@ Süre kalırsa: huninin ağzı dar olduğu için mamanın tıkandığını, ağz
 | Soru | Kısa cevap |
 |---|---|
 | Kalibrasyon nedir? | Tartıyı ayarlamak: ağırlığını bildiğim 264 gramlık bir cisimle okunan sayının kaç grama denk geldiğini hesapladım. |
+| Günde en fazla ne kadar döker? | Yaklaşık 60 gram: günde 3 kontrol var, her birinde kabı en fazla 20 grama tamamlıyor. Kedi yemediyse hiç eklemiyor. Miktar koddan değiştirilebilir. |
 | Dara nedir? | Boş kabın ağırlığını sıfır kabul etmek; program başlarken boş kabı tartıp sıfırlıyor. |
 | GPIO pinleri? | Pi'nin üstündeki bağlantı iğneleri; servo ve HX711 bunlara bağlı. |
 | Servo nasıl dönüyor? | Pi sinyal gönderiyor, sinyalin uzunluğu açıyı belirliyor: 90° kapalı, 60° açık. |

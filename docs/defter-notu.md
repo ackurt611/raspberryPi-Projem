@@ -70,6 +70,7 @@ SURE: 0:30 giris | 1:30 parcalar | 2:45 canli | 5:45 video | 6:30 zorluk | 7:00 
 SORU GELIRSE
 - Kalibrasyon: 264 g'lik cisimle sayinin kac grama denk geldigini hesapladim
 - Dara: bos kabin agirligini sifir kabul etmek
+- Gunde max: ~60 g (3 kontrol x 20 g'a tamamlama); kedi yemediyse eklemez; koddan degistirilebilir
 - GPIO: Pi'deki baglanti igneleri, servo ve HX711 bagli
 - Servo: Pi sinyal gonderir, sinyal uzunlugu = aci; 90 kapali, 60 acik
 - Neden Pi: icinde saat var, Python, her beslemeyi dosyaya kaydeder
